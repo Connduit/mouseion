@@ -37,6 +37,14 @@ var GROUPS = [
     {id:"xferBuyer", label:"Transfer tax, buyer", suf:"% of price", value:0.75, step:0.05},
     {id:"xferSeller", label:"Transfer tax, seller", suf:"% of price", value:0.75, step:0.05}
   ]},
+  { title:"Roommates", fields:[
+    {id:"roommates", label:"Roommates if renting", value:0, step:1, hint:"Exclude yourself. Everyone splits rent equally."},
+    {id:"rooms", label:"Rooms to rent out if buying", value:0, step:1, hint:"Rooms you rent out while living in the home."},
+    {id:"roomRent", label:"Rent per room", pre:"$", suf:"/ mo", value:900, step:50},
+    {id:"roomVac", label:"Empty months per room", suf:"/ yr", value:1, step:0.5},
+    {id:"roomCosts", label:"Costs per room", pre:"$", suf:"/ mo", value:100, step:25, hint:"Utilities and upkeep, even when vacant"},
+    {id:"roomShare", label:"Combined rented share", suf:"%", value:20, step:1, hint:"Total share of the home rented across all rooms for tax deductions."}
+  ]},
   { title:"The home and the loan", fields:[
     {id:"price", label:"Home price", pre:"$", value:450000, step:5000, wide:true},
     {id:"dpPct", label:"Down payment", suf:"%", value:20, step:0.5},
@@ -54,13 +62,6 @@ var GROUPS = [
     {id:"pmi", label:"PMI rate", suf:"% / yr", value:0.6, step:0.1, hint:"Only charged under 20% down, until you hit 20% equity"},
     {id:"appreciation", label:"Home appreciation", suf:"% / yr", value:3, step:0.5}
   ]},
-  { title:"Rent out a room (you still live there)", fields:[
-    {id:"roomOn", label:"Rent out a room?", type:"select", value:"no", options:[["no","No"],["yes","Yes"]], wide:true},
-    {id:"roomRent", label:"Room rent", pre:"$", suf:"/ mo", value:900, step:50},
-    {id:"roomVac", label:"Empty months a year", suf:"of 12", value:1, step:0.5, hint:"Months with no tenant paying"},
-    {id:"roomCosts", label:"Extra costs", pre:"$", suf:"/ mo", value:100, step:25, hint:"Utilities, wear, supplies"},
-    {id:"roomShare", label:"Share of home rented", suf:"%", value:20, step:1, hint:"You still pay every cost. This only sets how much you can deduct against the rent."}
-  ]},
   { title:"Rent out the whole house (you rent elsewhere)", fields:[
     {id:"landOn", label:"Also compare this?", type:"select", value:"no", options:[["no","No"],["yes","Yes"]], wide:true, hint:"Buy it, rent it to a tenant, and rent your own place at the monthly rent below. The tenant pays rent only. You cover every cost."},
     {id:"landRent", label:"Rent you'd charge", pre:"$", suf:"/ mo", value:2800, step:50, hint:"Rises each year like your own rent"},
@@ -71,11 +72,11 @@ var GROUPS = [
     {id:"landLand", label:"Land share of value", suf:"%", value:20, step:5, hint:"Land can't be depreciated"}
   ]},
   { title:"Renting", fields:[
-    {id:"rent", label:"Monthly rent", pre:"$", suf:"/ mo", value:2400, step:50, hint:"Also what you'd pay to live elsewhere if you rent out your house", wide:true},
+    {id:"rent", label:"Total monthly rent", pre:"$", suf:"/ mo", value:2400, step:50, hint:"Full lease before splitting. The same split applies if you rent elsewhere as a landlord.", wide:true},
     {id:"rentMode", label:"Rent goes up by", type:"select", value:"pct", options:[["pct","A percent each year"],["dollar","A dollar amount each year"]], wide:true},
     {id:"rentGrowth", label:"Yearly rent increase", suf:"%", value:3, step:0.5},
     {id:"rentGrowthDollar", label:"Yearly rent increase", pre:"$", suf:"/ mo", value:75, step:5, hint:"Added to the monthly rent each year"},
-    {id:"rentIns", label:"Renters insurance", pre:"$", suf:"/ yr", value:180, step:20}
+    {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:180, step:20}
   ]},
   { title:"Taxes", fields:[
     {id:"filing", label:"Filing status", type:"select", value:"single", options:[["single","Single"],["mfj","Married filing jointly"],["hoh","Head of household"]], wide:true},
@@ -125,12 +126,22 @@ function marginal(income, filing, std){
   for(var i = 0; i < t.length; i++){ if(ti <= t[i][0]) return t[i][1]; }
   return 37;
 }
+function count(id){
+  var n = Math.floor(num(id));
+  return Number.isSafeInteger(n) && n > 0 ? n : 0;
+}
 function readParams(){
   var p = {};
   GROUPS.forEach(function(g){ g.fields.forEach(function(f){
     if(f.noparam) return;
     p[f.id] = f.type === 'select' ? $(f.id).value : num(f.id);
   }); });
+  p.roommates = count("roommates");
+  p.rooms = count("rooms");
+  p.roomVac = Math.max(0, Math.min(12, p.roomVac));
+  p.roomShare = Math.max(0, Math.min(100, p.roomShare));
+  p.roomRent = Math.max(0, p.roomRent);
+  p.roomCosts = Math.max(0, p.roomCosts);
   p.term = +p.term;
   p.fedAuto = p.fedRate === 'auto';
   p.fedRate = p.fedAuto ? marginal(p.income, p.filing, p.std) : +p.fedRate;
@@ -174,16 +185,17 @@ function model(p){
     var ins = p.insurance * Math.pow(1 + inf, y);
     var maint = val0 * p.maint / 100;
     var hoa = p.hoa * 12 * Math.pow(1 + inf, y);
-    var rentMo = p.rentMode === 'dollar' ? p.rent + p.rentGrowthDollar * y : p.rent * Math.pow(1 + rg, y);
+    var lease = p.rentMode === 'dollar' ? p.rent + p.rentGrowthDollar * y : p.rent * Math.pow(1 + rg, y);
+    var rentMo = lease / (1 + p.roommates);
     var rentIns = p.rentIns * Math.pow(1 + inf, y);
 
     var yInt = 0, yPay = 0;
     for(m = y * 12 + 1; m <= y * 12 + 12; m++){ yInt += intr[m]; yPay += (m <= N ? pay : 0); }
 
     /* room rental (you live there) */
-    var roomOn = p.roomOn === 'yes', sh = roomOn ? Math.min(1, p.roomShare / 100) : 0;
-    var roomGross = roomOn ? p.roomRent * (12 - Math.min(12, p.roomVac)) * Math.pow(1 + inf, y) : 0;
-    var roomExtra = roomOn ? p.roomCosts * 12 * Math.pow(1 + inf, y) : 0;
+    var roomOn = p.rooms > 0, sh = roomOn ? Math.min(1, p.roomShare / 100) : 0;
+    var roomGross = roomOn ? p.rooms * p.roomRent * (12 - Math.min(12, p.roomVac)) * Math.pow(1 + inf, y) : 0;
+    var roomExtra = roomOn ? p.rooms * p.roomCosts * 12 * Math.pow(1 + inf, y) : 0;
     var roomTaxable = roomOn ? Math.max(0, roomGross - roomExtra - sh * (yInt * limitFrac + propTax + ins + maint + hoa)) : 0;
     var roomNet = roomGross - roomExtra - roomTaxable * (p.fedRate + p.stateRate) / 100;
 
@@ -415,8 +427,8 @@ function renderAfford(p, res){
   h += '<div class="afh" style="margin-top:0">Rent</div><div class="tiers">' + tiers.map(function(t){
     return '<div class="tier"><div class="k">'+t.name+'</div><div class="n">'+money(mi * t.rent)+'</div><div class="s">a month, '+pct0(t.rent)+' of gross income</div></div>';
   }).join('') + '</div>';
-  var rr = p.rent / mi, fr = fitRent(rr);
-  h += '<p style="margin:0">Your rent of '+money(p.rent)+' is '+pct0(rr)+' of gross income: <span class="fit '+fr[0]+'">'+fr[1]+'</span></p>';
+  var rr = res.first.rent / mi, fr = fitRent(rr);
+  h += '<p style="margin:0">Your share of rent, '+money(res.first.rent)+', is '+pct0(rr)+' of gross income: <span class="fit '+fr[0]+'">'+fr[1]+'</span></p>';
 
   var dps = [3.5, 5, 10, 15, 20, 25];
   h += '<div class="afh">Most house you could afford, by down payment</div>';
@@ -452,7 +464,7 @@ function renderAfford(p, res){
   h += '</table></div><p class="hint">Teal is within the 28% guideline, amber is up to 33%, and red is beyond what most lenders approve.</p>';
 
   var cur = monthlyHousing(p, p.price, p.dpPct), cr = cur / mi, ff = fitHome(cr), back = (cur + p.debts) / mi;
-  h += '<div class="callout">At your selected '+money(p.price)+' with '+p.dpPct+'% down, housing costs '+money(cur)+' a month, which is '+pct0(cr)+' of gross income: <span class="fit '+ff[0]+'">'+ff[1]+'</span>. Counting your other debts, total payments come to '+pct0(back)+' of income. Lenders usually want that at 36\u201343% or lower.'+(p.roomOn === 'yes' ? ' Room rent isn\u2019t counted in these tables, since many lenders won\u2019t count it. In the comparison below it lowers your monthly cost by about '+money(res.first.roomNet)+'.' : '')+'</div>';
+  h += '<div class="callout">At your selected '+money(p.price)+' with '+p.dpPct+'% down, housing costs '+money(cur)+' a month, which is '+pct0(cr)+' of gross income: <span class="fit '+ff[0]+'">'+ff[1]+'</span>. Counting your other debts, total payments come to '+pct0(back)+' of income. Lenders usually want that at 36\u201343% or lower.'+(p.rooms > 0 ? ' Room rent isn\u2019t counted in these tables, since many lenders won\u2019t count it. Monthly room income after expenses and taxes is '+money(res.first.roomNet)+'.' : '')+'</div>';
   box.innerHTML = h;
 }
 
@@ -461,7 +473,7 @@ function showField(id, on){ var l = $(id).closest('label'); if(l) l.style.displa
 function updateVis(){
   var dollar = $("rentMode").value === 'dollar';
   showField('rentGrowth', !dollar); showField('rentGrowthDollar', dollar);
-  var room = $("roomOn").value === 'yes';
+  var room = count("rooms") > 0;
   ['roomRent','roomVac','roomCosts','roomShare'].forEach(function(id){ showField(id, room); });
   var lnd = $("landOn").value === 'yes';
   ['landRent','landVac','landMgmt','landCosts','landRatePrem','landLand'].forEach(function(id){ showField(id, lnd); });
@@ -524,12 +536,12 @@ function render(){
   if(F.hoa > 0) own.push(['HOA / condo fee', money(F.hoa)]);
   if(F.pmi > 0) own.push(['PMI', money(F.pmi)]);
   own.push(['Tax savings from deductions', '\u2212'+money(F.taxSave), '', 'neg']);
-  if(p.roomOn === 'yes') own.push(['Room rent, after vacancy, costs, and tax', '\u2212'+money(F.roomNet), '', 'neg']);
+  if(p.rooms > 0) own.push(['Net rent from '+p.rooms+(p.rooms === 1 ? ' room' : ' rooms'), money(-F.roomNet), '', F.roomNet > 0 ? 'neg' : '']);
   own.push(['Net monthly cost of owning', money(ownNet), 'tot']);
   $("ownCard").innerHTML = '<h2>Owning, per month</h2><p class="sub">Year 1 averages</p><table class="t">'+rows(own)+'</table>';
 
   var rentList = [
-    ['Rent', money(F.rent)],
+    [p.roommates ? 'Your share of '+money(p.rent)+' split '+(p.roommates+1)+' ways' : 'Rent', money(F.rent)],
     ['Renters insurance', money(F.rentIns)],
     ['Total monthly cost of renting', money(rentTot), 'tot']
   ];
@@ -680,6 +692,10 @@ $("inputs").addEventListener('input', function(e){
   render();
 });
 $("inputs").addEventListener('change', function(e){
+  if(e.target.id === 'rooms' || e.target.id === 'roommates'){
+    e.target.value = count(e.target.id);
+    render();
+  }
   if(e.target.id === 'filing'){ $("std").value = STD[$("filing").value]; render(); }
 });
 function applyState(){

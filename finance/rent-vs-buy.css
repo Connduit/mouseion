@@ -137,3 +137,34 @@ details.grp summary:hover, details.grp[open] summary::after { color: var(--focus
 @media (min-width: 980px) { .input-tools a { display: none } }
 @media (max-width: 979px) { .input-tools { top: 0 } }
 @media (max-width: 380px) { .fields { grid-template-columns: minmax(0,1fr) } }
+
+/* Results overview and supporting calculations */
+main.results { gap: 12px; font-variant-numeric: tabular-nums }
+.period { font: 600 12px/1.5 monospace; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 8px }
+.snapshot { width: 100%; margin: 18px 0; border-collapse: collapse }
+.snapshot th, .snapshot td { text-align: right; padding: 10px 8px; border-bottom: 1px solid var(--line) }
+.snapshot th:first-child { text-align: left }
+.snapshot thead { background: var(--bg); color: var(--muted); font-size: 14px; line-height: 1.3 }
+.snapshot td { font-weight: 600; font-size: clamp(16px, 1.6vw, 22px) }
+.snapshot tbody tr:first-child th { color: var(--buy) }
+.snapshot tbody tr:nth-child(2) th { color: var(--rent) }
+.snapshot tbody tr:nth-child(3) th { color: var(--land) }
+.verdict p:first-of-type { max-width: none }
+.verdict strong { float: right; margin-right: 8px }
+.breakdown { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; min-width: 0 }
+.breakdown summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 15px 20px; cursor: pointer; font: bold 18px/1.35 var(--display) }
+.breakdown summary::-webkit-details-marker { display: none }
+.breakdown summary::after { content: "+"; font: 22px var(--body); color: var(--focus) }
+.breakdown[open] summary::after { content: "−" }
+.breakdown summary:hover { color: var(--focus) }
+.breakdown .card { border: 0; border-top: 1px solid var(--line); border-radius: 0 0 14px 14px; min-width: 0 }
+.breakdown .two { gap: 0 }
+.breakdown .two .card { border-radius: 14px }
+.breakdown .two .card + .card { background: var(--bg) }
+@media (max-width: 540px) {
+  .snapshot th, .snapshot td { padding: 9px 4px; font-size: 13px }
+  .verdict strong { float: none; display: block }
+  .verdict { border-left-width: 5px; padding: 13px }
+  .breakdown summary { padding: 13px }
+  .snapshot { overflow-wrap: anywhere }
+}

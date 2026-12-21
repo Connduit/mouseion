@@ -520,6 +520,11 @@ function render(){
   $("sens2h").style.display = land ? '' : 'none';
   $("sens2wrap").style.display = land ? '' : 'none';
 
+  var ownNet = F.pay + F.propTax + F.ins + F.maint + F.hoa + F.pmi - F.taxSave - F.roomNet;
+  var rentTot = F.rent + F.rentIns;
+  var LF = F.land;
+  var lNet = land ? LF.pay + F.propTax + F.ins + F.maint + F.hoa + LF.pmi + LF.mgmt + LF.extra + LF.tax - LF.rentIn + F.rent + F.rentIns : 0;
+
   /* verdict */
   var scen = [
     {k:'buy', short:'Buying', name:'buying and living in it', nw:Y.buyNW},
@@ -534,8 +539,11 @@ function render(){
   var yrs = h + ' year' + (h > 1 ? 's' : '');
   var head = near ? 'Too close to call after ' + yrs
     : order[0].short + ' comes out ' + money(gapW) + ' ahead' + (land ? ' of ' + order[1].name : '');
-  var line2 = 'After ' + yrs + ': buying and living in it leaves you with ' + money(Y.buyNW) + ', renting and investing leaves you with ' + money(Y.rentNW) +
-    (land ? ', and buying and renting it out leaves you with ' + money(Y.landNW) : '') + '.';
+  var comparison = [
+    ['Buy', ownNet, Y.buyNW],
+    ['Rent', rentTot, Y.rentNW]
+  ];
+  if(land) comparison.push(['Rent it out', lNet, Y.landNW]);
   var be2;
   if(be === null) be2 = 'Renting stays ahead of buying and living in it through year 30 under these assumptions.';
   else if(be > h) be2 = 'Buying doesn\u2019t pull ahead of renting until year ' + be + ', so you\u2019d need to stay longer than you planned.';
@@ -543,16 +551,25 @@ function render(){
   var beLt = !land ? '' : (beL === null ? 'Renting the house out stays behind renting through year 30.'
     : beL > h ? 'Renting the house out doesn\u2019t pull ahead of renting until year ' + beL + '.'
     : 'Renting the house out has been ahead of renting since year ' + beL + '.');
-  v.innerHTML = '<h2>' + head + '</h2><p>' + line2 + '</p><p class="fine">' + be2 + '</p>' + (beLt ? '<p class="fine">' + beLt + '</p>' : '') +
-    '<p class="fine">' + (sellMode ? 'Buying cases assume you sell the house at the end of year ' + h + '.' : 'Buying cases assume you keep the house, counted at market value minus what you still owe.') + '</p>' +
-    '<p class="fine">Cash needed up front to buy: ' + money(res.upfront) + ' (' + money(res.down) + ' down, ' + money(res.closingAmt) + ' closing, ' + money(p.moveIn) + ' move-in).</p>';
+  v.innerHTML = '<div class="period">Projection after ' + yrs + ' · ' + (sellMode ? 'Sell home' : 'Keep home') + '</div>' +
+    '<h2>' + head + '</h2>' +
+    '<table class="snapshot"><thead><tr><th scope="col">Option</th><th scope="col">Monthly cost<br>Year 1</th><th scope="col">Net worth<br>Year ' + h + '</th></tr></thead><tbody>' +
+    comparison.map(function(row){
+      return '<tr><th scope="row">' + row[0] + '</th><td>' + money(row[1]) + '</td><td>' + money(row[2]) + '</td></tr>';
+    }).join('') + '</tbody></table>' +
+    '<p>Cash needed to buy <strong>' + money(res.upfront) + '</strong></p>' +
+    '<p class="fine">' + be2 + '</p>' + (beLt ? '<p class="fine">' + beLt + '</p>' : '');
 
+  $("cash").innerHTML = '<h2>Cash needed to buy</h2><table class="t">' + rows([
+    ['Down payment', money(res.down)],
+    ['Closing costs', money(res.closingAmt)],
+    ['Moving in', money(p.moveIn)],
+    ['Total upfront', money(res.upfront), 'tot']
+  ]) + '</table>';
   renderAfford(p, res);
   drawChart(res, h, be);
 
   /* monthly: own vs rent, year 1 */
-  var ownNet = F.pay + F.propTax + F.ins + F.maint + F.hoa + F.pmi - F.taxSave - F.roomNet;
-  var rentTot = F.rent + F.rentIns;
   var own = [
     ['Mortgage interest', money(F.interest)],
     ['Mortgage principal <span class="tag b">builds equity</span>', money(F.principal)],
@@ -640,7 +657,7 @@ function render(){
   $("rentEnd").innerHTML = '<h2>If you rent, year '+h+'</h2><p class="sub">Invest the down payment, then any monthly savings</p><table class="t">'+rows(rentRows)+'</table>';
 
   if(land){
-    var LF = F.land;
+
     var lRows = [
       ['Mortgage interest (investment loan)', money(LF.interest)],
       ['Mortgage principal <span class="tag b">builds equity</span>', money(LF.principal)],
@@ -655,7 +672,6 @@ function render(){
     lRows.push(['Extra landlord costs', money(LF.extra)]);
     lRows.push(['Tax on rental profit', money(LF.tax)]);
     lRows.push(['Your own rent elsewhere, plus renters insurance', money(F.rent + F.rentIns)]);
-    var lNet = LF.pay + F.propTax + F.ins + F.maint + F.hoa + LF.pmi + LF.mgmt + LF.extra + LF.tax - LF.rentIn + F.rent + F.rentIns;
     lRows.push(['Net monthly cost', money(lNet), 'tot']);
     $("landCard").innerHTML = '<h2>Renting it out, per month</h2><p class="sub">Year 1 averages. The tenant pays rent only, so you cover every house cost and also pay rent elsewhere.</p><table class="t">' + rows(lRows) + '</table>' +
       '<div class="callout">Depreciation (about ' + money(LF.depYr) + ' a year) lowers the tax on your rental profit, and the IRS takes it back when you sell. Rental losses aren\u2019t used right away. They carry forward and reduce tax at sale.</div>';

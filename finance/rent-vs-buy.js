@@ -61,7 +61,7 @@ var GROUPS = [
   { title:"Property tax & upkeep", fields:[
     {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Matches the home price automatically. Enter a different assessment to use it across all prices, or clear it to resume matching."},
     {id:"propTax", label:"Annual property tax rate", pre:"$", suf:"per $1,000 assessed", value:"16.80", wide:true, hint:"Use your local tax bill. Location presets are estimates. Future assessments grow with home appreciation."},
-    {id:"insurance", label:"Homeowners insurance", pre:"$", suf:"/ yr", value:1800, step:100},
+    {id:"insurance", label:"Homeowners insurance", pre:"$", suf:"/ yr", value:1300, step:100},
     {id:"maint", label:"Maintenance", suf:"% / yr", value:1, step:0.25, hint:"Of home value. 1–2% is typical"},
     {id:"hoa", label:"HOA or condo fee", pre:"$", suf:"/ mo", value:0, step:25},
     {id:"pmi", label:"PMI rate", suf:"% / yr", value:0.6, step:0.1, hint:"Only charged under 20% down, until you hit 20% equity"}

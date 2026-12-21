@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rent vs. Buy Calculator</title>
+<script src="../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="rent-vs-buy.css">
+</head>
+<body class="calculator">
+<header>
+  <a class="brand" href="../index.html" aria-label="Mouseion home">
+    <svg width="34" height="28" viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
+      <path d="M4 1h4v2h2V1h4v1h1v4h-1v1h1v2h2v2h-3v2H4v-2H2V9H0V5h1v4h3V6h1V5H3V2h1z"/>
+      <path fill="#ff783e" d="M5 2h2v2H5zM11 2h2v2h-2zM15 9h2v2h-2z"/>
+      <path fill="var(--bg)" d="M11 7h2v2h-2z"/>
+    </svg>
+    Mouseion
+  </a>
+  <nav><a href="../projects.html">Projects</a>
+  <a href="https://github.com/Connduit/mouseion">GitHub <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+</nav>
+</header>
+<div class="wrap">
+  <header class="top">
+    <h1>Rent vs. buy</h1>
+    <p>Enter your location and income to see what you can afford. Compare buying a home with renting and investing the difference. Replace the sample figures with your own to update the results.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="inputs" id="inputs" aria-label="Assumptions"></aside>
+
+    <main class="results" aria-live="polite">
+      <section class="card verdict" id="verdict"></section>
+
+      <section class="card" id="affordCard"></section>
+
+      <section class="card">
+        <h2>Net worth over time</h2>
+        <p class="sub">What you'd walk away with if you sold (or stopped investing) at the end of each year. Hover or tap the chart to read a year.</p>
+        <div class="legend"><span class="b">Buy and live in it</span><span class="r">Rent and invest</span><span class="l" id="legL" style="display:none">Buy and rent it out</span></div>
+        <div class="chartbox"><svg class="chart" id="chart" viewBox="0 0 720 300" role="img" aria-label="Line chart comparing net worth of buying versus renting over 30 years"></svg></div>
+        <div class="readout" id="readout"></div>
+      </section>
+
+      <div class="two">
+        <section class="card" id="ownCard"></section>
+        <section class="card" id="rentCard"></section>
+      </div>
+
+      <div class="two" id="landRow" style="display:none">
+        <section class="card" id="landCard"></section>
+        <section class="card" id="landEnd"></section>
+      </div>
+
+      <section class="card" id="taxCard"></section>
+
+      <div class="two">
+        <section class="card" id="buyEnd"></section>
+        <section class="card" id="rentEnd"></section>
+      </div>
+
+      <section class="card">
+        <h2>How sensitive is the answer?</h2>
+        <p class="sub">Buying minus renting, in thousands, for different home appreciation rates and time horizons. Everything else stays as you set it. Teal means buying is ahead, amber means renting is ahead.</p>
+        <div class="afh" style="margin-top:0">Buying and living in it, minus renting</div>
+        <div class="gridwrap"><table class="sens" id="sens"></table></div>
+        <div class="afh" id="sens2h" style="display:none">Buying and renting it out, minus renting</div>
+        <div class="gridwrap" id="sens2wrap" style="display:none"><table class="sens" id="sens2"></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Checklist of easy-to-forget costs</h2>
+        <div class="lists">
+          <div>
+            <h3>Already in the model</h3>
+            <ul>
+              <li>Mortgage interest, with the standard-vs-itemized deduction check</li>
+              <li>Property tax and the SALT deduction cap</li>
+              <li>Homeowners insurance, maintenance, HOA, PMI</li>
+              <li>Closing costs, move-in costs, and selling costs</li>
+              <li>Capital gains tax on the home, minus the sale exclusion</li>
+              <li>Yearly rent increases, as a percent or a dollar amount, and renters insurance</li>
+              <li>Selling the house at your horizon: agent fees, mortgage payoff, and capital gains tax</li>
+              <li>Renting out a room: income, empty months, extra costs, and tax on the profit</li>
+              <li>Renting out the whole house while you rent elsewhere, with depreciation, recapture, and an investment-loan rate bump</li>
+              <li>Keeping the house forever instead of selling it</li>
+              <li>Opportunity cost: the down payment and monthly savings invested instead</li>
+              <li>Tax on investment gains</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Not modeled, so check these yourself</h3>
+            <ul>
+              <li>Special assessments or big HOA fee jumps</li>
+              <li>Property tax reassessment after you buy <span>(your bill may start higher than the seller's)</span></li>
+              <li>Utilities and upkeep for a bigger space than you rent now</li>
+              <li>Furniture, appliances, and yard equipment</li>
+              <li>Mortgage points, and refinancing if rates drop</li>
+              <li>Flood, earthquake, or wind insurance in some areas</li>
+              <li>State-level mortgage interest or property tax breaks</li>
+              <li>Alternative minimum tax and income phase-outs on deductions</li>
+              <li>Sales tax and other cost-of-living differences between towns or states</li>
+              <li>Room-rental tax details: depreciation, recapture when you sell, and effects on the sale exclusion</li>
+              <li>Landlord risks: bad tenants, long vacancies, evictions, local rental rules and licensing</li>
+              <li>Investor loan rules: lenders often want 15–25% down on a rental, and may not let you rent out an owner-occupant loan right away</li>
+              <li>Rental-loss limits: unused losses carry forward here, but your own tax situation may differ</li>
+              <li>Rent control, or a landlord who might not renew</li>
+              <li>Job stability: selling within 2–3 years usually favors renting</li>
+              <li>Rental income if you'd house-hack or rent out a room</li>
+              <li>The non-financial side: stability, freedom to renovate, flexibility to move</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <p class="disc">This is a planning estimate, not tax or financial advice. Tax figures are simplified: one federal marginal rate, no bracket-crossing, no phase-outs, and no state deduction for mortgage interest. Standard deduction and SALT cap defaults are editable, so check current IRS figures. A tax professional or lender can firm up the real numbers.</p>
+    </main>
+  </div>
+</div>
+
+<footer>© Connduit <a href="../index.html">Back to home</a></footer>
+<script src="rent-vs-buy.js"></script>
+</body>
+</html>

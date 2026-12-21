@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Mouseion</title>
+<script>
+  // GitHub Pages serves this file at the requested URL. Only move known old pages.
+  const base = document.createElement("base");
+  base.href = location.pathname.startsWith("/mouseion/") ? "/mouseion/" : "/";
+  document.head.append(base);
+  const match = location.pathname.match(/^\/(?:mouseion\/)?([^/]+)\.html$/);
+  if (match) {
+    const slug = match[1];
+    const cars = [
+      '4runner', 'bmw-build-plan', 'drift-car', 'drivers-car', 'e36', 'e46',
+      'f-150', 'focus-rs', 'golf-r', 'rally-daily', 'tacoma', 'truck', 'winter-daily'
+    ];
+    let target;
+    if (slug === 'cars') target = 'garage/index.html';
+    if (slug === 'power_car') target = 'garage/power-car.html';
+    if (slug === 'rent_vs_buy') target = 'finance/rent-vs-buy.html';
+    if (cars.includes(slug)) target = 'garage/' + slug + '.html';
+    if (target) location.replace(target + location.search + location.hash);
+  }
+</script>
+<script src="assets/js/theme.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header><a class="brand" href="index.html">Mouseion</a><nav><a href="projects.html">Projects</a></nav></header>
+<main>
+  <h1>Page not found</h1>
+  <p>This address doesn’t match a page in the collection.</p>
+  <a class="more" href="index.html">Back to home</a>
+</main>
+</body>
+</html>

@@ -32,7 +32,7 @@ var GROUPS = [
   { title:"Your comparison", open:true, fields:[
     {id:"state", label:"Where you'd rent or buy", type:"select", value:"nashua", options:STATE_OPTS, wide:true, hint:"Changing location resets the tax estimates."},
     {id:"income", label:"Gross income", pre:"$", suf:"/ yr", value:120000, step:5000, hint:"Household, before tax."},
-    {id:"debts", label:"Other debt payments", pre:"$", suf:"/ mo", value:400, step:50, hint:"Exclude rent."},
+    {id:"debts", label:"Other debt payments", pre:"$", suf:"/ mo", value:0, step:50, hint:"Exclude rent."},
     {id:"rent", label:"Total monthly rent", pre:"$", suf:"/ mo", value:2400, step:50, hint:"Before splitting rent."},
     {id:"price", label:"Home price", pre:"$", value:450000, step:5000},
     {id:"horizon", label:"How long you'll stay", suf:"years", value:7, step:1, hint:"1 to 30", wide:true},

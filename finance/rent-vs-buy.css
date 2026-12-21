@@ -103,3 +103,37 @@ table.sens td[data-price]:hover{filter:brightness(.95)}
 table.sens td small{display:block;font-weight:400;opacity:.85;font-size:12px}
 .hint{color:var(--muted);font-size:13px;margin:6px 0 0}
 .disc{color:var(--muted);font-size:13px;max-width:80ch}
+
+.input-tools {
+  position: sticky;
+  top: -6px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--surface);
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.input-tools strong { font: bold 12px monospace; text-transform: uppercase; letter-spacing: .06em }
+.input-tools button, .input-tools a {
+  background: none;
+  border: none;
+  color: var(--focus);
+  font: 600 13px var(--body);
+  cursor: pointer;
+  padding: 7px 0;
+}
+.input-tools button:hover, .input-tools a:hover { text-decoration: underline }
+details.grp summary:hover, details.grp[open] summary::after { color: var(--focus) }
+.inputs .f { scroll-margin-top: 64px }
+@supports (grid-template-rows: subgrid) {
+  .fields { row-gap: 4px }
+  .f { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-bottom: 8px }
+  .f .lab { align-self: end }
+}
+@media (min-width: 980px) { .input-tools a { display: none } }
+@media (max-width: 979px) { .input-tools { top: 0 } }
+@media (max-width: 380px) { .fields { grid-template-columns: minmax(0,1fr) } }

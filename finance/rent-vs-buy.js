@@ -29,41 +29,68 @@ var STATES = {
 };
 var STATE_OPTS = Object.keys(STATES).map(function(k){ return [k, STATES[k][0]]; }).sort(function(a, b){ return a[1].localeCompare(b[1]); }).concat([["custom","Other (enter your own numbers)"]]);
 var GROUPS = [
-  { title:"You and where you live", fields:[
-    {id:"income", label:"Household income before tax", pre:"$", suf:"/ yr", value:120000, step:5000, wide:true},
-    {id:"debts", label:"Other monthly debt payments", pre:"$", suf:"/ mo", value:400, step:50, wide:true, hint:"Car loan, student loans, card minimums. Not rent."},
-    {id:"state", label:"Where you'd rent or buy", type:"select", value:"nashua", options:STATE_OPTS, wide:true, hint:"Fills in typical property tax, state income tax, and transfer taxes. Edit any of them if you know better."},
-    {id:"stateRate", label:"State income tax", suf:"% of income", value:0, step:0.25, hint:"On wages"},
-    {id:"xferBuyer", label:"Transfer tax, buyer", suf:"% of price", value:0.75, step:0.05},
-    {id:"xferSeller", label:"Transfer tax, seller", suf:"% of price", value:0.75, step:0.05}
+  { title:"Your comparison", open:true, fields:[
+    {id:"state", label:"Where you'd rent or buy", type:"select", value:"nashua", options:STATE_OPTS, wide:true, hint:"Changing location resets the tax estimates."},
+    {id:"income", label:"Gross income", pre:"$", suf:"/ yr", value:120000, step:5000, hint:"Household, before tax."},
+    {id:"debts", label:"Other debt payments", pre:"$", suf:"/ mo", value:400, step:50, hint:"Exclude rent."},
+    {id:"rent", label:"Total monthly rent", pre:"$", suf:"/ mo", value:2400, step:50, hint:"Before splitting rent."},
+    {id:"price", label:"Home price", pre:"$", value:450000, step:5000},
+    {id:"horizon", label:"How long you'll stay", suf:"years", value:7, step:1, hint:"1 to 30", wide:true},
+    {id:"exitMode", label:"At the end of the comparison", type:"select", value:"sell", options:[["sell","Sell the house"],["keep","Keep it, never sell"]], hint:"Keeping skips selling costs and sale tax, and counts your equity as net worth", wide:true}
   ]},
-  { title:"Roommates", fields:[
-    {id:"roommates", label:"Roommates if renting", value:0, step:1, hint:"Exclude yourself. Everyone splits rent equally."},
-    {id:"rooms", label:"Rooms to rent out if buying", value:0, step:1, hint:"Rooms you rent out while living in the home."},
-    {id:"roomRent", label:"Rent per room", pre:"$", suf:"/ mo", value:900, step:50},
-    {id:"roomVac", label:"Empty months per room", suf:"/ yr", value:1, step:0.5},
-    {id:"roomCosts", label:"Costs per room", pre:"$", suf:"/ mo", value:100, step:25, hint:"Utilities and upkeep, even when vacant"},
-    {id:"roomShare", label:"Combined rented share", suf:"%", value:20, step:1, hint:"Total share of the home rented across all rooms for tax deductions."}
-  ]},
-  { title:"The home and the loan", fields:[
-    {id:"price", label:"Home price", pre:"$", value:450000, step:5000, wide:true},
+  { title:"Mortgage", open:true, fields:[
     {id:"dpPct", label:"Down payment", suf:"%", value:20, step:0.5},
     {id:"dpAmt", label:"Down payment", pre:"$", value:90000, step:1000, noparam:true},
     {id:"rate", label:"Mortgage rate", suf:"%", value:6.5, step:0.125},
-    {id:"term", label:"Loan term", type:"select", value:30, options:[[15,"15 years"],[20,"20 years"],[30,"30 years"]]},
-    {id:"closing", label:"Closing costs", suf:"% of price", value:2.5, step:0.25, hint:"Lender, title, inspection, appraisal"},
-    {id:"moveIn", label:"Move-in costs", pre:"$", value:3000, step:500, hint:"Repairs, painting, furnishing"}
+    {id:"term", label:"Loan term", type:"select", value:30, options:[[15,"15 years"],[20,"20 years"],[30,"30 years"]]}
   ]},
-  { title:"Ongoing cost of owning", fields:[
+  { title:"Roommates & room income", fields:[
+    {id:"roommates", label:"Roommates if renting", value:0, step:1, hint:"Exclude yourself. Rent is split equally, including when living elsewhere as a landlord."},
+    {id:"rooms", label:"Rooms to rent out if buying", value:0, step:1, hint:"Rooms you rent out while living in the home."},
+    {id:"roomRent", label:"Rent per room", pre:"$", suf:"/ mo", value:900, step:50},
+    {id:"roomCosts", label:"Costs per room", pre:"$", suf:"/ mo", value:100, step:25, hint:"Utilities and upkeep, even when vacant"},
+    {id:"roomVac", label:"Empty months per room", suf:"/ yr", value:1, step:0.5},
+    {id:"roomShare", label:"Combined rented share", suf:"%", value:20, step:1, hint:"Total share of the home rented across all rooms for tax deductions."}
+  ]},
+  { title:"Rent increases & insurance", fields:[
+    {id:"rentMode", label:"Rent goes up by", type:"select", value:"pct", options:[["pct","A percent each year"],["dollar","A dollar amount each year"]], wide:true},
+    {id:"rentGrowth", label:"Yearly rent increase", suf:"%", value:3, step:0.5},
+    {id:"rentGrowthDollar", label:"Yearly rent increase", pre:"$", suf:"/ mo", value:75, step:5, hint:"Added to the monthly rent each year"},
+    {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:180, step:20}
+  ]},
+  { title:"Property tax & upkeep", fields:[
     {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Leave blank to use the home price. An entered value applies to every price in the affordability tables."},
     {id:"propTax", label:"Annual property tax rate", pre:"$", suf:"per $1,000 assessed", value:"16.80", wide:true, hint:"Use your local tax bill. Location presets are estimates. Future assessments grow with home appreciation."},
     {id:"insurance", label:"Homeowners insurance", pre:"$", suf:"/ yr", value:1800, step:100},
     {id:"maint", label:"Maintenance", suf:"% / yr", value:1, step:0.25, hint:"Of home value. 1–2% is typical"},
     {id:"hoa", label:"HOA or condo fee", pre:"$", suf:"/ mo", value:0, step:25},
-    {id:"pmi", label:"PMI rate", suf:"% / yr", value:0.6, step:0.1, hint:"Only charged under 20% down, until you hit 20% equity"},
-    {id:"appreciation", label:"Home appreciation", suf:"% / yr", value:3, step:0.5}
+    {id:"pmi", label:"PMI rate", suf:"% / yr", value:0.6, step:0.1, hint:"Only charged under 20% down, until you hit 20% equity"}
   ]},
-  { title:"Rent out the whole house (you rent elsewhere)", fields:[
+  { title:"Closing & moving costs", fields:[
+    {id:"closing", label:"Closing costs", suf:"% of price", value:2.5, step:0.25, hint:"Lender, title, inspection, appraisal"},
+    {id:"moveIn", label:"Move-in costs", pre:"$", value:3000, step:500, hint:"Repairs, painting, furnishing"},
+    {id:"xferBuyer", label:"Transfer tax, buyer", suf:"% of price", value:0.75, step:0.05, wide:true}
+  ]},
+  { title:"Income tax & deductions", fields:[
+    {id:"filing", label:"Filing status", type:"select", value:"single", options:[["single","Single"],["mfj","Married filing jointly"],["hoh","Head of household"]], wide:true},
+    {id:"fedRate", label:"Federal marginal rate", type:"select", value:"auto", options:[["auto","Auto, from income"],[10,"10%"],[12,"12%"],[22,"22%"],[24,"24%"],[32,"32%"],[35,"35%"],[37,"37%"]], hint:"Auto uses 2026 brackets"},
+    {id:"stateRate", label:"State income tax", suf:"% of income", value:0, step:0.25, hint:"On wages"},
+    {id:"std", label:"Standard deduction", pre:"$", value:16100, step:100, hint:"Auto-fills from filing status"},
+    {id:"saltCap", label:"SALT deduction cap", pre:"$", value:40400, step:100, wide:true},
+    {id:"otherItem", label:"Other itemized deductions", pre:"$", suf:"/ yr", value:0, step:500, hint:"Charity, medical, etc.", wide:true}
+  ]},
+  { title:"Home growth & investments", fields:[
+    {id:"appreciation", label:"Home appreciation", suf:"% / yr", value:3, step:0.5},
+    {id:"inflation", label:"Inflation", suf:"% / yr", value:3, step:0.5, hint:"Raises insurance and HOA over time"},
+    {id:"invest", label:"Investment return", suf:"% / yr", value:6, step:0.5, hint:"What the renter earns on invested cash"},
+    {id:"invTax", label:"Tax on investment gains", suf:"%", value:15, step:1, hint:"Federal 15% plus your state rate"}
+  ]},
+  { title:"Selling costs & taxes", fields:[
+    {id:"sellCost", label:"Agent fees & other selling costs", suf:"% of price", value:5.5, step:0.5, hint:"Transfer tax is separate, above"},
+    {id:"xferSeller", label:"Transfer tax, seller", suf:"% of price", value:0.75, step:0.05},
+    {id:"cgRate", label:"Home sale gains tax", suf:"%", value:15, step:1, hint:"Federal 15% plus state. Only above the $250k / $500k exclusion", wide:true}
+  ]},
+  { title:"Rent out the whole home", fields:[
     {id:"landOn", label:"Also compare this?", type:"select", value:"no", options:[["no","No"],["yes","Yes"]], wide:true, hint:"Buy it, rent it to a tenant, and rent your own place at the monthly rent below. The tenant pays rent only. You cover every cost."},
     {id:"landRent", label:"Rent you'd charge", pre:"$", suf:"/ mo", value:2800, step:50, hint:"Rises each year like your own rent"},
     {id:"landVac", label:"Empty months a year", suf:"of 12", value:1, step:0.5},
@@ -71,29 +98,6 @@ var GROUPS = [
     {id:"landCosts", label:"Extra landlord costs", pre:"$", suf:"/ mo", value:150, step:25, hint:"Landlord insurance, turnover, repairs"},
     {id:"landRatePrem", label:"Investment loan rate bump", suf:"points", value:0.5, step:0.125, hint:"Rental loans usually cost more"},
     {id:"landLand", label:"Land share of value", suf:"%", value:20, step:5, hint:"Land can't be depreciated"}
-  ]},
-  { title:"Renting", fields:[
-    {id:"rent", label:"Total monthly rent", pre:"$", suf:"/ mo", value:2400, step:50, hint:"Full lease before splitting. The same split applies if you rent elsewhere as a landlord.", wide:true},
-    {id:"rentMode", label:"Rent goes up by", type:"select", value:"pct", options:[["pct","A percent each year"],["dollar","A dollar amount each year"]], wide:true},
-    {id:"rentGrowth", label:"Yearly rent increase", suf:"%", value:3, step:0.5},
-    {id:"rentGrowthDollar", label:"Yearly rent increase", pre:"$", suf:"/ mo", value:75, step:5, hint:"Added to the monthly rent each year"},
-    {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:180, step:20}
-  ]},
-  { title:"Taxes", fields:[
-    {id:"filing", label:"Filing status", type:"select", value:"single", options:[["single","Single"],["mfj","Married filing jointly"],["hoh","Head of household"]], wide:true},
-    {id:"fedRate", label:"Federal marginal rate", type:"select", value:"auto", options:[["auto","Auto, from income"],[10,"10%"],[12,"12%"],[22,"22%"],[24,"24%"],[32,"32%"],[35,"35%"],[37,"37%"]], hint:"Auto uses 2026 brackets"},
-    {id:"std", label:"Standard deduction", pre:"$", value:16100, step:100, hint:"Auto-fills from filing status"},
-    {id:"saltCap", label:"SALT deduction cap", pre:"$", value:40400, step:100},
-    {id:"otherItem", label:"Other itemized deductions", pre:"$", suf:"/ yr", value:0, step:500, hint:"Charity, medical, etc.", wide:true}
-  ]},
-  { title:"Time, investing, and selling", fields:[
-    {id:"horizon", label:"How long you'll stay", suf:"years", value:7, step:1, hint:"1 to 30"},
-    {id:"exitMode", label:"At the end, you", type:"select", value:"sell", options:[["sell","Sell the house"],["keep","Keep it, never sell"]], wide:true, hint:"Keeping skips selling costs and sale tax, and counts your equity as net worth"},
-    {id:"invest", label:"Investment return", suf:"% / yr", value:6, step:0.5, hint:"What the renter earns on invested cash"},
-    {id:"invTax", label:"Tax on investment gains", suf:"%", value:15, step:1, hint:"Federal 15% plus your state rate"},
-    {id:"inflation", label:"Inflation", suf:"% / yr", value:3, step:0.5, hint:"Raises insurance and HOA over time"},
-    {id:"sellCost", label:"Agent fees & other selling costs", suf:"% of price", value:5.5, step:0.5, hint:"Transfer tax is separate, above"},
-    {id:"cgRate", label:"Home sale gains tax", suf:"%", value:15, step:1, hint:"Federal 15% plus state. Only above the $250k / $500k exclusion"}
   ]}
 ];
 
@@ -113,8 +117,20 @@ function fieldHTML(f){
     '</span>'+hint+'</label>';
 }
 $("inputs").innerHTML = GROUPS.map(function(g){
-  return '<details class="grp" open><summary>'+g.title+'</summary><div class="fields">'+g.fields.map(fieldHTML).join('')+'</div></details>';
+  return '<details class="grp"'+(g.open ? ' open' : '')+'><summary>'+g.title+'</summary><div class="fields">'+g.fields.map(fieldHTML).join('')+'</div></details>';
 }).join('');
+
+var sections = $("inputs").querySelectorAll("details");
+function allOpen(){
+  return Array.from(sections).every(function(section){ return section.open; });
+}
+$("toggleGroups").addEventListener("click", function(){
+  var expand = !allOpen();
+  sections.forEach(function(section){ section.open = expand; });
+});
+$("inputs").addEventListener("toggle", function(){
+  $("toggleGroups").textContent = allOpen() ? "Collapse all" : "Expand all";
+}, true);
 
 function num(id){ var v = parseFloat($(id).value); return isNaN(v) ? 0 : v; }
 var BR = {

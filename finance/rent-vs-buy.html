@@ -29,7 +29,14 @@
   </header>
 
   <div class="layout">
-    <aside class="inputs" id="inputs" aria-label="Assumptions"></aside>
+    <aside class="inputs" aria-label="Assumptions">
+      <div class="input-tools">
+        <strong>Assumptions</strong>
+        <a href="#verdict">See results</a>
+        <button type="button" id="toggleGroups" aria-controls="inputs">Expand all</button>
+      </div>
+      <div id="inputs"></div>
+    </aside>
 
     <main class="results" aria-live="polite">
       <section class="card verdict" id="verdict"></section>

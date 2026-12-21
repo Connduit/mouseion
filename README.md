@@ -6,7 +6,7 @@ Personal projects and notes, published with GitHub Pages under `/mouseion/`.
 
 - `index.html` features selected projects. `projects.html` lists the collection.
 - `garage/index.html` links to the vehicle notes and build plans in `garage/`.
-- `finance/` contains the rent vs. buy calculator, its styles and calculation logic.
+- `finance/` contains the **Rent or Buy a Home?** calculator, its styles and calculation logic.
 - `assets/` holds shared CSS, JavaScript and SVG illustrations.
 - `404.html` redirects legacy page URLs on GitHub Pages and handles unknown paths.
 

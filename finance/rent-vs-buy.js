@@ -49,7 +49,7 @@ var GROUPS = [
     {id:"rooms", label:"Rooms to rent out if buying", value:0, step:1, hint:"Rooms you rent out while living in the home."},
     {id:"roomRent", label:"Rent per room", pre:"$", suf:"/ mo", value:900, step:50},
     {id:"roomCosts", label:"Costs per room", pre:"$", suf:"/ mo", value:100, step:25, hint:"Utilities and upkeep, even when vacant"},
-    {id:"roomVac", label:"Empty months per room", suf:"/ yr", value:1, step:0.5},
+    {id:"roomVac", label:"Empty months per room", suf:"/ yr", value:0, step:0.5},
     {id:"roomShare", label:"Combined rented share", suf:"%", value:20, step:1, hint:"Total share of the home rented across all rooms for tax deductions."}
   ]},
   { title:"Rent increases & insurance", fields:[

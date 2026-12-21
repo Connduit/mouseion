@@ -56,7 +56,7 @@ var GROUPS = [
     {id:"rentMode", label:"Rent goes up by", type:"select", value:"pct", options:[["pct","A percent each year"],["dollar","A dollar amount each year"]], wide:true},
     {id:"rentGrowth", label:"Yearly rent increase", suf:"%", value:3, step:0.5},
     {id:"rentGrowthDollar", label:"Yearly rent increase", pre:"$", suf:"/ mo", value:75, step:5, hint:"Added to the monthly rent each year"},
-    {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:180, step:20}
+    {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:0, step:20}
   ]},
   { title:"Property tax & upkeep", fields:[
     {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Leave blank to use the home price. An entered value applies to every price in the affordability tables."},

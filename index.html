@@ -3,81 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mouseion — Connduit’s projects</title>
-<meta name="description" content="My BMW build plan, dream garage, and a calculator for comparing the cost of renting and buying a home.">
-<style>
-* { box-sizing: border-box }
-body {
-  margin: auto;
-  width: min(1080px, 88%);
-  background: #faf7ed;
-  color: #20241f;
-  font: 17px/1.5 Arial, sans-serif;
-}
-a { color: inherit; text-decoration: none }
-a:focus-visible { outline: 3px solid #cc4919; outline-offset: 4px }
-header, header a, header span, .hero, .project, footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-header { padding: 24px 0; border-bottom: 1px solid #babaae }
-header span { gap: 11px; font-weight: 700; font-size: 20px; letter-spacing: -.04em }
-header a { gap: 7px; font-size: 15px }
-header a:hover, .project:hover h3 { color: #b93a0c }
-.hero { padding: 64px 0; gap: 3% }
-.hero img { width: 50% }
-h1 { font: bold min(8.6vw,108px)/1 Georgia, serif; letter-spacing: -.075em; margin: 0 0 20px }
-h1 span { color: #ed5526 }
-p { margin: 0; color: #52574e }
-.hero p { max-width: 365px; font-size: clamp(18px,1.6vw,21px) }
-h2, footer, .number { font: 13px/1.4 monospace; letter-spacing: .08em; text-transform: uppercase }
-h2 { margin: 0; padding-bottom: 14px; border-bottom: 2px solid; font-weight: bold }
-.project { padding: 24px 0; border-bottom: 1px solid #babaae; gap: 24px }
-.number { color: #727468 }
-.project div { flex: 1 }
-h3 { font: bold 28px/1.25 Georgia, serif; letter-spacing: -.035em; margin: 0 0 4px }
-.arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid #babaae; display: grid; place-items: center }
-.project:hover .arrow, .project:focus-visible .arrow { background: #ff783e; border-color: transparent }
-footer { padding: 28px 0; color: #62665d; font-size: 11px }
-@media (max-width: 720px) {
-  header { padding: 17px 0 }
-  .hero { flex-direction: column; padding: 38px 0 32px; gap: 26px; text-align: center }
-  h1 { font-size: min(18vw,90px); margin-bottom: 12px }
-  .hero img { width: min(100%,440px) }
-  .number { display: none }
-  .project { gap: 10px; padding: 20px 0 }
-  h3 { font-size: 23px }
-  .project p { font-size: 15px }
-}
-</style>
+<title>Connduit’s personal collection — Mouseion</title>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
+<body class="home">
 <header>
-  <span>
+  <a class="brand" href="index.html" aria-label="Mouseion home">
     <svg width="34" height="28" viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
       <path d="M4 1h4v2h2V1h4v1h1v4h-1v1h1v2h2v2h-3v2H4v-2H2V9H0V5h1v4h3V6h1V5H3V2h1z"/>
       <path fill="#ff783e" d="M5 2h2v2H5zM11 2h2v2h-2zM15 9h2v2h-2z"/>
       <path fill="#faf7ed" d="M11 7h2v2h-2z"/>
     </svg>
-    Connduit
-  </span>
+    Mouseion
+  </a>
+  <nav><a href="projects.html">Projects</a>
   <a href="https://github.com/Connduit/mouseion">GitHub <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+</nav>
 </header>
 <main>
-  <div class="hero">
+<div class="hero">
     <div>
       <h1>Mouseion<span>.</span></h1>
-      <p>A place for my car plans and the tools I build to work through big decisions.</p>
+      <p>My corner of the web for things I make, questions I’m exploring, and plans for someday.</p>
     </div>
-    <img src="garage.svg" alt="Pixel art of an orange BMW coupe on a mountain road at sunset">
+    <img src="landscape.svg" alt="Pixel art of a lakeside cabin at sunset">
   </div>
-  <h2>Projects</h2>
-  <a class="project" href="bmw-build-plan.html">
+  <h2 class="label">Selected projects</h2>
+  <a class="project" href="rent_vs_buy.html">
     <span class="number">01</span>
     <div>
-      <h3>BMW build plan</h3>
-      <p>E36 328i or E46 330i? My parts list, build order, and budget for a drift car.</p>
+      <h3>Rent vs. buy calculator</h3>
+      <p>Compare the cost of renting and buying a home, and see how each affects your net worth.</p>
     </div>
     <span class="arrow" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11h16m-7-7 7 7-7 7"/></svg>
@@ -87,23 +43,14 @@ footer { padding: 28px 0; color: #62665d; font-size: 11px }
     <span class="number">02</span>
     <div>
       <h3>Dream garage</h3>
-      <p>The cars I’d pick for winter commutes, canyon runs, and track days.</p>
+      <p>My wishlist for winter commutes, canyon drives, and weekends at the track.</p>
     </div>
     <span class="arrow" aria-hidden="true">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11h16m-7-7 7 7-7 7"/></svg>
     </span>
   </a>
-  <a class="project" href="rent_vs_buy.html">
-    <span class="number">03</span>
-    <div>
-      <h3>Rent vs. buy calculator</h3>
-      <p>Compare how renting or buying a home could change your net worth over time.</p>
-    </div>
-    <span class="arrow" aria-hidden="true">
-      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 11h16m-7-7 7 7-7 7"/></svg>
-    </span>
-  </a>
+  <a class="more" href="projects.html">View all projects</a>
 </main>
-<footer>© Connduit</footer>
+<footer>© Connduit <a href="index.html">Back to home</a></footer>
 </body>
 </html>

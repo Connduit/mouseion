@@ -4,37 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rent vs. Buy Calculator</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
 <style>
 :root{
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
-  --bg:#EDF1F3; --surface:#FFFFFF; --ink:#14232E; --muted:#556772; --line:#D3DCE1;
   --buy:#0B6E69; --buy-soft:#D8EFEC; --rent:#B15F00; --rent-soft:#F8E6CC; --bad:#A63329; --bad-soft:#F6DAD6; --land:#6B4FB8;
-  --focus:#1F5FBF;
-  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --body:"Figtree","Avenir Next","Segoe UI",system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1A21; --surface:#15252E; --ink:#E7EFF3; --muted:#95A8B3; --line:#2A3E4A;
-    --buy:#4FC4BA; --buy-soft:#14403D; --rent:#F2AB4D; --rent-soft:#4A3411; --bad:#F29A90; --bad-soft:#4D1F1B; --land:#B9A4F5; --focus:#7FB0FF;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0E1A21; --surface:#15252E; --ink:#E7EFF3; --muted:#95A8B3; --line:#2A3E4A;
-  --buy:#4FC4BA; --buy-soft:#14403D; --rent:#F2AB4D; --rent-soft:#4A3411; --bad:#F29A90; --bad-soft:#4D1F1B; --land:#B9A4F5; --focus:#7FB0FF;
 }
 *,*::before,*::after{box-sizing:inherit}
 html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);-webkit-font-smoothing:antialiased}
 :focus-visible{outline:3px solid var(--focus);outline-offset:2px}
-.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 48px}
+.wrap{padding:36px 0}
 header.top{padding:8px 0 20px}
-h1{font:700 clamp(28px,4vw,40px)/1.1 var(--display);letter-spacing:-.02em;margin:0 0 6px}
 header.top p{margin:0;color:var(--muted);max-width:62ch}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
 @media (min-width:980px){
@@ -132,11 +114,24 @@ table.sens td small{display:block;font-weight:400;opacity:.85;font-size:12px}
 .disc{color:var(--muted);font-size:13px;max-width:80ch}
 </style>
 </head>
-<body>
+<body class="calculator">
+<header>
+  <a class="brand" href="index.html" aria-label="Mouseion home">
+    <svg width="34" height="28" viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
+      <path d="M4 1h4v2h2V1h4v1h1v4h-1v1h1v2h2v2h-3v2H4v-2H2V9H0V5h1v4h3V6h1V5H3V2h1z"/>
+      <path fill="#ff783e" d="M5 2h2v2H5zM11 2h2v2h-2zM15 9h2v2h-2z"/>
+      <path fill="#faf7ed" d="M11 7h2v2h-2z"/>
+    </svg>
+    Mouseion
+  </a>
+  <nav><a href="projects.html">Projects</a>
+  <a href="https://github.com/Connduit/mouseion">GitHub <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+</nav>
+</header>
 <div class="wrap">
   <header class="top">
     <h1>Rent vs. buy</h1>
-    <p>Pick where you'd live and enter your income. It shows what rent and house price fit your budget, then compares what you'd be worth after a set number of years if you bought, against renting and investing the cash you'd have spent. Change any number on the left and everything updates. The starting values are placeholders, so swap in your own.</p>
+    <p>Enter your location and income to see what you can afford. Compare buying a home with renting and investing the difference. Replace the sample figures with your own to update the results.</p>
   </header>
 
   <div class="layout">
@@ -231,6 +226,7 @@ table.sens td small{display:block;font-weight:400;opacity:.85;font-size:12px}
   </div>
 </div>
 
+<footer>© Connduit <a href="index.html">Back to home</a></footer>
 <script>
 (function(){
 "use strict";

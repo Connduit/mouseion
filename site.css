@@ -1,0 +1,94 @@
+:root {
+  --bg: #faf7ed;
+  --surface: #fffdf7;
+  --ink: #20241f;
+  --muted: #52574e;
+  --line: #c9c8ba;
+  --focus: #b93a0c;
+  --display: Georgia, serif;
+  --body: Arial, sans-serif;
+}
+* { box-sizing: border-box }
+body {
+  margin: auto;
+  width: min(1080px, 88%);
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 var(--body);
+}
+a { color: inherit; text-decoration: none }
+a:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px }
+body > header, header a, nav, .hero, .project, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+body > header { padding: 22px 0; border-bottom: 1px solid var(--line) }
+nav { gap: 24px }
+header a { gap: 7px; font-size: 15px }
+.brand { gap: 10px; font-weight: 700; font-size: 21px; letter-spacing: -.04em }
+a:hover, .project:hover h3 { color: var(--focus) }
+h1, h2, h3 { font-family: var(--display); line-height: 1.12; letter-spacing: -.035em }
+h1 { font-size: clamp(38px,5vw,64px); margin: 42px 0 16px }
+h2 { font-size: 30px; margin: 40px 0 14px }
+h3 { font-size: 25px; margin: 28px 0 8px }
+.hero { padding: 58px 0; gap: 4% }
+.hero img { width: 49% }
+.hero h1 { margin: 0 0 20px }
+.home h1 { font-size: min(8.6vw,108px); letter-spacing: -.075em }
+h1 span { color: #ed5526 }
+.hero p, .project p { margin: 0; color: var(--muted) }
+.home .hero p { max-width: 390px; font-size: clamp(18px,1.6vw,21px) }
+.label, footer, .number, .status {
+  font: 13px/1.4 monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.label { padding-bottom: 14px; border-bottom: 2px solid; font-weight: bold }
+.home .label, .garage h2 { margin: 0 }
+.label { margin-bottom: 0 }
+.project { padding: 24px 0; border-bottom: 1px solid var(--line); gap: 24px }
+.number { color: var(--muted) }
+.project div { flex: 1 }
+.project h3 { font-size: 28px; margin: 0 0 6px }
+.arrow { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center }
+.project:hover .arrow, .project:focus-visible .arrow { color: var(--ink); background: #ff783e; border-color: transparent }
+.more, .plan-link { display: inline-block; color: var(--focus); font-weight: bold; text-decoration: underline; text-underline-offset: 4px }
+.more { margin-top: 28px }
+footer { margin-top: 48px; padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px }
+
+/* Reading pages */
+.article main { max-width: 860px; margin: auto }
+.article h2, .car { border-top: 1px solid var(--line); padding-top: 24px }
+.article p, .article li { max-width: 72ch }
+.sub, .section-heading p { color: var(--muted) }
+.w { overflow-x: auto; margin: 12px 0 20px }
+.article table { border-collapse: collapse; width: 100%; font-size: 15px }
+.article th, .article td { text-align: left; padding: 8px 10px; border: 1px solid var(--line); vertical-align: top }
+.article th, .note, .tag { background: #efecdf }
+ul { padding-left: 1.3rem }
+li.c { list-style: none; margin-left: -1.3rem }
+.car-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,410px),1fr)); gap: 32px; margin: 30px 0 }
+.car h3 { margin: 0 0 8px }
+.status { color: var(--focus) }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 16px }
+.tag { font-size: 13px; padding: 3px 8px }
+.note { padding: 20px; border-left: 3px solid #ed5526 }
+.calculator { width: min(1208px,94%); font-size: 16px }
+.top h1 { margin-top: 0 }
+
+@media (max-width: 720px) {
+  body { width: 91% }
+  body > header { padding: 17px 0 }
+  nav { gap: 12px }
+  header a { font-size: 14px }
+  .brand { font-size: 18px; gap: 5px }
+  .hero { flex-direction: column; padding: 38px 0 32px; gap: 26px; text-align: center }
+  .home h1 { font-size: min(18vw,90px); margin-bottom: 12px }
+  .hero img { width: min(100%,440px) }
+  .number { display: none }
+  .project { gap: 10px; padding: 20px 0 }
+  .project h3 { font-size: 23px }
+  .project p { font-size: 15px }
+  .article table { min-width: 540px }
+}

@@ -59,7 +59,7 @@ var GROUPS = [
     {id:"rentIns", label:"Your renters insurance", pre:"$", suf:"/ yr", value:0, step:20}
   ]},
   { title:"Property tax & upkeep", fields:[
-    {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Leave blank to use the home price. An entered value applies to every price in the affordability tables."},
+    {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Matches the home price automatically. Enter a different assessment to use it across all prices, or clear it to resume matching."},
     {id:"propTax", label:"Annual property tax rate", pre:"$", suf:"per $1,000 assessed", value:"16.80", wide:true, hint:"Use your local tax bill. Location presets are estimates. Future assessments grow with home appreciation."},
     {id:"insurance", label:"Homeowners insurance", pre:"$", suf:"/ yr", value:1800, step:100},
     {id:"maint", label:"Maintenance", suf:"% / yr", value:1, step:0.25, hint:"Of home value. 1–2% is typical"},
@@ -159,7 +159,7 @@ function readParams(){
   p.roomShare = Math.max(0, Math.min(100, p.roomShare));
   p.roomRent = Math.max(0, p.roomRent);
   p.roomCosts = Math.max(0, p.roomCosts);
-  p.assessedValue = $("assessedValue").value === "" ? null : Math.max(0, p.assessedValue);
+  p.assessedValue = followPrice ? null : Math.max(0, p.assessedValue);
   p.propTax = Math.max(0, p.propTax);
   p.term = +p.term;
   p.fedAuto = p.fedRate === 'auto';
@@ -505,7 +505,19 @@ function updateVis(){
   var lnd = $("landOn").value === 'yes';
   ['landRent','landVac','landMgmt','landCosts','landRatePrem','landLand'].forEach(function(id){ showField(id, lnd); });
 }
+var followPrice = true;
+var assessmentInput = $("assessedValue");
+assessmentInput.addEventListener("input", function(){
+  followPrice = this.value === "";
+});
+assessmentInput.addEventListener("blur", function(){
+  if(followPrice) this.value = $("price").value;
+});
+
 function render(){
+  if(followPrice && document.activeElement !== assessmentInput){
+    assessmentInput.value = $("price").value;
+  }
   updateVis();
   var p = readParams();
   var h = Math.min(YEARS, Math.max(1, Math.round(p.horizon || 1)));

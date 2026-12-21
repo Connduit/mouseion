@@ -6,6 +6,8 @@
 <title>BMW E46 330i build plan — Mouseion</title>
 <script src="../assets/js/theme.js"></script>
 <link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="e46-planner.css">
+<script defer src="e46-planner.js"></script>
 </head>
 <body class="article">
 <header>
@@ -24,16 +26,145 @@
 <main>
 <a class="more" href="index.html">Back to dream garage</a>
 <h1>BMW E46 330i build plan</h1>
-<p>Start with the M54 and a stiffer chassis. Inspect the rear axle mounts and refresh the cooling system before adding power.</p>
-<a class="plan-link" href="e46.html">Read the E46 330i buying notes</a>
-<p class="sub">A classy, OEM+ BMW sleeper with a BMW engine: raw and analog to drive, understated to look at. Prices are rough ballparks and vary by region, year and condition. Verify current prices before budgeting, and plan for 20-30% over.</p>
+<p class="sub">A manual, rear-wheel-drive 330i sedan with hydraulic steering, a quiet cabin and an understated factory look. The first milestone is a car that feels precise on a rough back road and can drive home after an instructed track day.</p>
+<p><a class="plan-link" href="#parts">Plan parts</a> · <a class="plan-link" href="#sequence">Build order</a> · <a class="plan-link" href="#power">Engine decision</a> · <a class="plan-link" href="e46.html">Buying notes</a></p>
 
+<h2>Starting specification</h2>
+<p>My suggested starting point is a clean 2003–2005 manual 330i with the stock M54B30. A ZHP is worth considering if the seats, steering and M Tech II bodywork are already in good shape. A standard car with a sound floor and service records gets priority over a tired ZHP.</p>
+<p class="note"><strong>Before ordering</strong> · Record the production month, last seven VIN characters, suspension options, gearbox, brake dimensions and wheel stamps. Check each application in the supplier catalog. The picks below assume a US rear-drive sedan. The 330xi and M3 need different fitment checks.</p>
+
+<h2>First-stage parts planner</h2>
+<p>Check the work the car needs. The suggested set assumes unknown service history and reusable wheels and springs. Prices are rough US dollar allowances, including inspection and alignment. Add the car, tax, shipping, mounting, installation labor and structural repairs separately.</p>
+<form id="parts">
+  <div class="budget">
+    <span class="status">Selected estimate</span>
+    <output id="subtotal" aria-live="polite"></output>
+    <span id="reserve"></span>
+    <button type="button" id="suggested">Use suggested set</button>
+    <button type="button" id="clear-parts">Clear selections</button>
+    <small id="save-status">Selections stay in this browser on this device.</small>
+  </div>
+  <fieldset>
+    <legend>01 · Inspect and refresh</legend>
+    <label>
+      <input type="checkbox" id="inspection" data-low="150" data-high="250" checked>
+      <strong>BMW specialist inspection</strong><span>$150–$250</span>
+      <small>Ask for a lift inspection of the rear axle carrier panel, spring pockets, jack points and brake lines. Get a separate repair quote for any cracking or corrosion.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="cooling" data-low="450" data-high="750" checked>
+      <strong>M54 cooling refresh</strong><span>$450–$750</span>
+      <small>Genuine BMW expansion tank and cap, Saleri pump, MAHLE thermostat assembly, hoses and approved coolant. Check service dates first. Budget separately for a failing radiator or fan.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="service" data-low="150" data-high="300" checked>
+      <strong>Fluids, filters and belts</strong><span>$150–$300</span>
+      <small>MANN oil and air filters, BMW LL-01 oil for the M54 and Continental belts. Verify belt routing and tensioner type. Check the gearbox label before picking transmission fluid.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="intake" data-low="100" data-high="250">
+      <strong>Intake and vacuum leaks</strong><span>$100–$250</span>
+      <small>Smoke-test first. Check both intake boots, the DISA flap and pivot, and crankcase ventilation. This allowance covers minor hoses and boots only.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>02 · Brakes and grip</legend>
+    <label>
+      <input type="checkbox" id="brakes" data-low="400" data-high="650" checked>
+      <strong>Zimmermann plain rotors + Textar pads</strong><span>$400–$650</span>
+      <small>Keep the stock 330i calipers. Budget for both axles and wear sensors if due. Confirm rotor dimensions and check slider pins, boots and hoses. These are street pads.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="fluid" data-low="25" data-high="50" checked>
+      <strong>ATE Type 200 DOT 4</strong><span>$25–$50</span>
+      <small>Flush with fresh fluid if service history is unknown. Confirm compatibility with the car’s brake system and the event organizer’s fluid requirements.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="tires" data-low="650" data-high="900" checked>
+      <strong>Continental ExtremeContact Sport 02</strong><span>$650–$900</span>
+      <small>Summer set of four. Target 225/45ZR17 only on matching, approved 17-inch rims. Check load and speed ratings and actual widths before ordering. Keep a separate winter set.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="wheels" data-low="1100" data-high="1500">
+      <strong>APEX ARC-8 · satin silver</strong><span>$1,100–$1,500</span>
+      <small>Candidate square setup of 17 × 8.5 ET40 with 245/40R17 tires instead of the baseline size. Verify the exact wheel offering, tire quote, strut gap, brake template and loaded fender clearance.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>03 · Steering and ride</legend>
+    <label>
+      <input type="checkbox" id="bushings" data-low="180" data-high="350" checked>
+      <strong>Lemförder rubber bushings</strong><span>$180–$350</span>
+      <small>Check front control arm rear bushings and rear trailing arm bushings for play. Confirm front arm and bracket sizes. Replace worn ball joints or arms separately.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="dampers" data-low="650" data-high="950">
+      <strong>KONI Sport dampers</strong><span>$650–$950</span>
+      <small>Keep the existing matched springs if healthy. Verify the catalog application for a rear-drive non-M sedan, suspension package and production date. Revisit spring rates if the engine changes.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="mounts" data-low="160" data-high="300">
+      <strong>Mounts and protection kit</strong><span>$160–$300</span>
+      <small>Pair new dampers with Sachs front mounts, rear shock mounts, bump stops and dust boots. Inspect front towers for deformation before installation.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="alignment" data-low="120" data-high="200" checked>
+      <strong>Four-wheel alignment</strong><span>$120–$200</span>
+      <small>After all bushing and ride-height work, request a printout against BMW specs for the fitted suspension. Check rear toe and left-to-right differences.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>04 · Cabin and finishing touches</legend>
+    <label>
+      <input type="checkbox" id="shift" data-low="80" data-high="140">
+      <strong>BMW weighted ZHP shift knob</strong><span>$80–$140</span>
+      <small>Match the shift pattern to the gearbox. Check linkage play before ordering a short shifter.</small>
+    </label>
+    <label>
+      <input type="checkbox" id="lip" data-low="100" data-high="250">
+      <strong>Low-profile trunk lip</strong><span>$100–$250</span>
+      <small>Prefer a sedan-specific, body-color BMW-style lip. Check for an existing ZHP spoiler and allow separately for paint.</small>
+    </label>
+  </fieldset>
+  <div class="budget"><a class="plan-link" href="#parts">Review selected estimate</a></div>
+</form>
+<noscript>Enable JavaScript to total and save your selections.</noscript>
+
+<h2 id="sequence">Build order and checkpoints</h2>
+<h3>1. Decide whether to buy the shell</h3>
+<p>Have a BMW specialist inspect the rear axle carrier panel from underneath and inside the trunk. Look for broken spot welds, cracks around the mounts and evidence of earlier repairs. Inspect the rockers and jack points under the covers. Pause the parts order until a shop has priced any structural work. Reinforcement plates alone cannot repair a torn floor.</p>
+<h3>2. Establish a healthy M54</h3>
+<p>Start cold. Scan the DME and ABS/DSC modules, check fuel trims and misfire counts, pressure-test the cooling system and check fan operation. Inspect the oil filter housing, valve cover, belts and power steering hoses. If there’s an overheating history or uneven running, get compression and leak-down results before spending on upgrades.</p>
+<p>After repairs, log coolant temperature through a warm-up and a normal drive. Recheck fluid levels when cold and track oil consumption over the first 1,000 miles. A recurring leak or misfire takes priority over suspension upgrades.</p>
+<h3>3. Restore steering and braking</h3>
+<p>Address unsafe brakes or tires before road testing. Check wheel bearings, tie rods, ball joints and rear trailing arm bushings together. Do the mounts and dampers in the same visit if worn, then align once. Keep the factory anti-roll bars until there’s a handling problem to solve.</p>
+<p>Start with the stock 330i brakes. For a track event, ask the organizer or instructor about pad temperature requirements and inspection rules. Check remaining pad thickness, rotor limits and fluid condition. Repeated fade is a reason to stop the session and investigate.</p>
+<h3>4. Choose a wheel package</h3>
+<p>First choice for daily use is a sound set of factory 17s. Check the rear wheel stamps because staggered wheels can look identical from the outside. A square set allows front-to-rear rotation when the tire design permits. For wider wheels, test-fit before buying four and check clearance at full lock and under compression.</p>
+<h3>5. Keep the cabin civil</h3>
+<p>Retain the factory airbags, sport seats and three-point belts. Refresh the shifter carrier bushings and selector joint if there’s excess play. Keep the stock exhaust until the engine decision is settled. For the exterior, start with satin silver wheels, fresh black trim and a small body-color trunk lip.</p>
+
+<h2 id="power">M54 now, S62 later?</h2>
+<p>The S62 V8 is the leading swap idea in the original plan. Keeping the M54 for the first season gives a useful baseline and time to get a complete conversion quote.</p>
+<div class="w"><table>
+<tr><th>Decision</th><th>Keep the M54</th><th>Plan for the S62</th></tr>
+<tr><td>Engine</td><td>Retain the factory airbox. Diagnose DISA, VANOS and intake leaks before tuning.</td><td>Price a documented donor with accessories, harness and electronics. Ask for leak-down results and timing guide history.</td></tr>
+<tr><td>Driveline</td><td>Check the flex disc, center support bearing and differential mounts. Consider a Quaife helical LSD if corner exits expose traction limits.</td><td>Choose gearbox, clutch, driveshaft, differential ratio and axles together. Defer the LSD until the housing and flanges are known.</td></tr>
+<tr><td>Packaging</td><td>Use factory cooling layout and healthy stock springs.</td><td>Have the shop confirm oil pan, steering shaft, headers, brake booster and cooling clearance. Measure axle weights before ordering springs.</td></tr>
+<tr><td>Street use</td><td>Keep working A/C, ABS, DSC and emissions equipment.</td><td>Confirm registration and emissions eligibility before buying a donor. Include working gauges, diagnostics, climate control and safety systems in the quote.</td></tr>
+</table></div>
+<p class="note"><strong>Hold off on</strong> · A built gearbox, big brakes, coilovers and a custom exhaust. Pick those after a season of driving or once a swap shop has specified the complete package.</p>
+
+<h2>Long-term reference</h2>
+<p>The earlier budgets below include overlapping alternatives and the purchase price. Keep these separate from the planner total. Power figures describe different levels of modification and are not guarantees.</p>
+<details>
+<summary class="plan-link">Original goals, phase budgets and alternatives</summary>
 <h2>Build goals</h2>
 <ul>
 <li>Raw, analog feel: manual transmission, hydraulic steering, minimal electronics</li>
 <li>Strong, seat-pinning acceleration; beating a C8 Z06 is no longer a requirement</li>
 <li>BMW engine only; LS and other non-BMW swaps are reference only</li>
-<li>Quick and stable at high speed, used hard only on canyon roads, drag strips and track days</li>
+<li>Quick and stable at high speed, with performance testing reserved for closed courses</li>
 <li>Classy OEM+ look, not flashy; no cage or race seats</li>
 <li>Total cost stays below the price of the sports cars it rivals</li>
 </ul>
@@ -72,7 +203,7 @@
 <tr><td>Rear subframe reinforcement</td><td>Condor Speed Shop, Turner Motorsport</td><td>$200-400 plus welding</td></tr>
 <tr><td>Fluids, filters, belts, gaskets</td><td>OEM, Mahle, Bosch</td><td>$200-500</td></tr>
 </table></div>
-<p>Skip engine-specific maintenance if swapping. Inspect the rear axle carrier panel for cracks before planning reinforcement.</p>
+<p>Inspect the rear axle carrier panel for cracks before planning reinforcement.</p>
 
 <h3>Phase 2: Chassis and suspension (~$2,500-5,000)</h3>
 <div class="w"><table>
@@ -88,7 +219,7 @@
 <h3>Phase 3: Brakes, wheels and tires (~$2,500-5,000)</h3>
 <div class="w"><table>
 <tr><th>Item</th><th>Brands</th><th>Cost</th></tr>
-<tr><td>Pads, rotors, lines, fluid</td><td>Hawk, Ferodo DS2500, Carbotech; Zimmermann, Brembo; Goodridge; Motul RBF600, ATE Super Blue</td><td>$600-1,000</td></tr>
+<tr><td>Pads, rotors, lines, fluid</td><td>Hawk, Ferodo DS2500, Carbotech; Zimmermann, Brembo; Goodridge; Motul RBF600, ATE Type 200</td><td>$600-1,000</td></tr>
 <tr><td>Optional bigger brakes</td><td>StopTech, Wilwood</td><td>$300-3,500</td></tr>
 <tr><td>Wheels</td><td>See wheel options</td><td>$1,000-2,500</td></tr>
 <tr><td>Tires</td><td>Michelin Pilot Sport 4S, Falken RT660, Nitto NT05</td><td>$800-1,200</td></tr>
@@ -182,6 +313,7 @@
 <li class="c">&#9744; Local registration and emissions rules for swaps</li>
 <li class="c">&#9744; Local drag strip and track rules for safety equipment</li>
 </ul>
+</details>
 <a class="plan-link" href="bmw-build-plan.html">Compare both BMWs</a>
 </main>
 <footer>© Connduit <a href="../index.html">Back to home</a></footer>

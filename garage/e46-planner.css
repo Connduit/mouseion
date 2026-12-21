@@ -1,0 +1,18 @@
+#parts { border: 1px solid var(--line); background: var(--surface); border-radius: 12px }
+#parts fieldset { border: 0; min-width: 0; margin: 0; padding: 0 20px 18px }
+#parts legend { font: bold 21px var(--display); padding: 0 0 10px }
+#parts label { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 12px; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer }
+#parts label:hover strong { color: var(--focus) }
+#parts input { accent-color: var(--focus); width: 19px; height: 19px; margin: 4px 0 }
+#parts small { grid-column: 2 / -1; color: var(--muted); font-size: 15px }
+#parts label span { font-variant-numeric: tabular-nums }
+#parts button { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); font: inherit; font-size: 14px; padding: 9px 12px; cursor: pointer }
+#parts button:hover { border-color: var(--focus) }
+#parts .budget { padding: 18px 20px; background: var(--shade); border-radius: 12px 12px 0 0; margin-bottom: 20px }
+#subtotal { display: block; font: bold clamp(25px,4vw,34px) var(--display); letter-spacing: -.03em }
+#reserve, #save-status { display: block; font-size: 14px; margin: 6px 0 10px }
+#parts .budget:last-child { border-radius: 0 0 12px 12px; margin: 0 }
+@media (max-width: 580px) {
+  #parts label { grid-template-columns: auto 1fr }
+  #parts label span { grid-column: 2; color: var(--focus) }
+}

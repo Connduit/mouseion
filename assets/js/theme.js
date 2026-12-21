@@ -8,6 +8,7 @@
     const dark = theme === 'dark' || (theme !== 'light' && system.matches);
     root.dataset.theme = dark ? 'dark' : 'light';
     if (button) {
+      button.querySelector(".mode-label").textContent = dark ? "Light mode" : "Dark mode";
       button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
       button.setAttribute('aria-label', button.title);
     }
@@ -34,7 +35,7 @@
         <circle cx="12" cy="12" r="4"/>
         <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
       </g>
-    </svg>`;
+    </svg><span class="mode-label"></span>`;
     apply(root.dataset.theme);
     button.onclick = () => {
       apply(root.dataset.theme === 'dark' ? 'light' : 'dark');

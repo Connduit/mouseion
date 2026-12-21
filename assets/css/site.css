@@ -121,14 +121,16 @@ li.c { list-style: none; margin-left: -1.3rem }
   --land: #cdbaff;
 }
 .theme-switch {
-  display: grid;
-  place-items: center;
-  width: 38px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  font: 600 14px var(--body);
   height: 38px;
-  padding: 0;
+  padding: 0 12px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 24px;
   color: var(--ink);
   cursor: pointer;
 }
@@ -142,3 +144,8 @@ li.c { list-style: none; margin-left: -1.3rem }
   .brand { font-size: 16px }
 }
 .car .plan-link { display: block; width: fit-content; margin-bottom: 8px }
+@media (max-width: 480px) {
+  body > header { flex-wrap: wrap; gap: 12px }
+  body > header nav { width: 100%; justify-content: flex-start }
+  .theme-switch { margin-left: auto }
+}

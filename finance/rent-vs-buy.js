@@ -4,28 +4,28 @@ var $ = function(id){ return document.getElementById(id); };
 
 /* ---------- Inputs ---------- */
 var STD = { single:16100, mfj:32200, hoh:24150 };
-/* name, property tax % of value, state income tax %, transfer tax buyer %, transfer tax seller % (ballpark starting points) */
+/* name, annual property tax dollars per $1,000 assessed, state income tax %, transfer tax buyer %, transfer tax seller % (ballpark starting points) */
 var STATES = {
-  nashua:["Nashua, NH",1.68,0,0.75,0.75],
-  nh:["New Hampshire (average town)",1.71,0,0.75,0.75],
-  ma:["Massachusetts",1.15,5,0,0.46],
-  me:["Maine",1.25,6.5,0.22,0.22],
-  vt:["Vermont",1.8,6.5,1.25,0],
-  ct:["Connecticut",1.8,5.5,0,0.75],
-  ri:["Rhode Island",1.4,4.5,0,0.46],
-  ny:["New York",1.4,6,0,0.4],
-  nj:["New Jersey",2.2,5.5,0,1],
-  pa:["Pennsylvania",1.4,3.07,1,1],
-  fl:["Florida",0.85,0,0,0.7],
-  tx:["Texas",1.6,0,0,0],
-  ca:["California",0.75,6,0,0.11],
-  wa:["Washington",0.85,0,0,1.1],
-  co:["Colorado",0.55,4.4,0,0],
-  il:["Illinois",2.0,4.95,0,0.1],
-  nc:["North Carolina",0.75,4,0,0.2],
-  ga:["Georgia",0.85,5,0,0.1],
-  az:["Arizona",0.55,2.5,0,0],
-  tn:["Tennessee",0.6,0,0.37,0]
+  nashua:["Nashua, NH",16.80,0,0.75,0.75],
+  nh:["New Hampshire (average town)",17.10,0,0.75,0.75],
+  ma:["Massachusetts",11.50,5,0,0.46],
+  me:["Maine",12.50,6.5,0.22,0.22],
+  vt:["Vermont",18.00,6.5,1.25,0],
+  ct:["Connecticut",18.00,5.5,0,0.75],
+  ri:["Rhode Island",14.00,4.5,0,0.46],
+  ny:["New York",14.00,6,0,0.4],
+  nj:["New Jersey",22.00,5.5,0,1],
+  pa:["Pennsylvania",14.00,3.07,1,1],
+  fl:["Florida",8.50,0,0,0.7],
+  tx:["Texas",16.00,0,0,0],
+  ca:["California",7.50,6,0,0.11],
+  wa:["Washington",8.50,0,0,1.1],
+  co:["Colorado",5.50,4.4,0,0],
+  il:["Illinois",20.00,4.95,0,0.1],
+  nc:["North Carolina",7.50,4,0,0.2],
+  ga:["Georgia",8.50,5,0,0.1],
+  az:["Arizona",5.50,2.5,0,0],
+  tn:["Tennessee",6.00,0,0.37,0]
 };
 var STATE_OPTS = Object.keys(STATES).map(function(k){ return [k, STATES[k][0]]; }).sort(function(a, b){ return a[1].localeCompare(b[1]); }).concat([["custom","Other (enter your own numbers)"]]);
 var GROUPS = [
@@ -55,7 +55,8 @@ var GROUPS = [
     {id:"moveIn", label:"Move-in costs", pre:"$", value:3000, step:500, hint:"Repairs, painting, furnishing"}
   ]},
   { title:"Ongoing cost of owning", fields:[
-    {id:"propTax", label:"Property tax", suf:"% / yr", value:1.68, step:0.05, hint:"Of home value. Assessments can lag market prices"},
+    {id:"assessedValue", label:"Assessed value", pre:"$", value:"", wide:true, hint:"Leave blank to use the home price. An entered value applies to every price in the affordability tables."},
+    {id:"propTax", label:"Annual property tax rate", pre:"$", suf:"per $1,000 assessed", value:"16.80", wide:true, hint:"Use your local tax bill. Location presets are estimates. Future assessments grow with home appreciation."},
     {id:"insurance", label:"Homeowners insurance", pre:"$", suf:"/ yr", value:1800, step:100},
     {id:"maint", label:"Maintenance", suf:"% / yr", value:1, step:0.25, hint:"Of home value. 1–2% is typical"},
     {id:"hoa", label:"HOA or condo fee", pre:"$", suf:"/ mo", value:0, step:25},
@@ -142,6 +143,8 @@ function readParams(){
   p.roomShare = Math.max(0, Math.min(100, p.roomShare));
   p.roomRent = Math.max(0, p.roomRent);
   p.roomCosts = Math.max(0, p.roomCosts);
+  p.assessedValue = $("assessedValue").value === "" ? null : Math.max(0, p.assessedValue);
+  p.propTax = Math.max(0, p.propTax);
   p.term = +p.term;
   p.fedAuto = p.fedRate === 'auto';
   p.fedRate = p.fedAuto ? marginal(p.income, p.filing, p.std) : +p.fedRate;
@@ -161,6 +164,11 @@ function amort(ratePct, loan, N){
   }
   return { pay: pay, bal: bal, intr: intr };
 }
+function annualPropertyTax(p, price){
+  var assessment = p.assessedValue === null ? price : p.assessedValue;
+  return assessment / 1000 * p.propTax;
+}
+
 function model(p){
   var N = Math.max(1, Math.round(p.term * 12));
   var price = p.price, down = price * p.dpPct / 100, loan = Math.max(0, price - down);
@@ -181,7 +189,7 @@ function model(p){
 
   for(var y = 0; y < YEARS; y++){
     var val0 = price * Math.pow(1 + g, y);
-    var propTax = val0 * p.propTax / 100;
+    var propTax = annualPropertyTax(p, price) * Math.pow(1 + g, y);
     var ins = p.insurance * Math.pow(1 + inf, y);
     var maint = val0 * p.maint / 100;
     var hoa = p.hoa * 12 * Math.pow(1 + inf, y);
@@ -398,12 +406,15 @@ function payFactor(p){
 function monthlyHousing(p, price, dpPct){
   var loan = price * (1 - dpPct / 100);
   var pmi = dpPct < 20 ? loan * p.pmi / 100 / 12 : 0;
-  return loan * payFactor(p) + pmi + price * p.propTax / 100 / 12 + p.insurance / 12 + p.hoa;
+  return loan * payFactor(p) + pmi + annualPropertyTax(p, price) / 12 + p.insurance / 12 + p.hoa;
 }
 function maxPrice(p, dpPct, cap){
   var d = dpPct / 100;
-  var a = (1 - d) * (payFactor(p) + (dpPct < 20 ? p.pmi / 100 / 12 : 0)) + p.propTax / 100 / 12;
-  var c = p.insurance / 12 + p.hoa;
+  var a = (1 - d) * (payFactor(p) + (dpPct < 20 ? p.pmi / 100 / 12 : 0));
+  // With a supplied assessment the tax is fixed, otherwise it scales with price.
+  var fixedTax = annualPropertyTax(p, 0) / 12;
+  if(p.assessedValue === null) a += annualPropertyTax(p, 1) / 12;
+  var c = fixedTax + p.insurance / 12 + p.hoa;
   return cap <= c ? 0 : (cap - c) / a;
 }
 function fitRent(r){ return r <= .25 ? ['g','comfortable'] : r <= .30 ? ['g','within the 30% rule of thumb'] : r <= .35 ? ['y','a stretch'] : ['x','high for your income']; }
@@ -529,7 +540,7 @@ function render(){
   var own = [
     ['Mortgage interest', money(F.interest)],
     ['Mortgage principal <span class="tag b">builds equity</span>', money(F.principal)],
-    ['Property tax', money(F.propTax)],
+    ['Property tax ('+money(F.propTax * 12)+' per year)', money(F.propTax)],
     ['Homeowners insurance', money(F.ins)],
     ['Maintenance', money(F.maint)]
   ];
@@ -701,7 +712,7 @@ $("inputs").addEventListener('change', function(e){
 function applyState(){
   var st = STATES[$("state").value];
   if(!st) return;
-  $("propTax").value = st[1]; $("stateRate").value = st[2];
+  $("propTax").value = st[1].toFixed(2); $("stateRate").value = st[2];
   $("xferBuyer").value = st[3]; $("xferSeller").value = st[4];
   $("invTax").value = 15 + st[2]; $("cgRate").value = 15 + st[2];
 }

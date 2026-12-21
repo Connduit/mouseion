@@ -16,3 +16,11 @@
   #parts label { grid-template-columns: auto 1fr }
   #parts label span { grid-column: 2; color: var(--focus) }
 }
+.concept { background: var(--shade); padding: 12px; border-radius: 14px; text-align: center; --rim: #c9cfd6 }
+.concept svg { display: block; width: 100%; max-width: 640px; margin: auto; color: var(--rim) }
+.concept .glass { fill: #354148 }
+.concept .lamp { fill: #f3fcff }
+.concept small { display: block; margin: 10px 0; color: var(--muted) }
+.finishes { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px }
+.finishes button { font: 14px var(--body); padding: 9px 12px; background: var(--surface); color: var(--ink); border: 2px solid transparent; border-radius: 20px; cursor: pointer }
+.finishes button[aria-pressed="true"] { border-color: var(--focus) }

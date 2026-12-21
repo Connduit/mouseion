@@ -1,7 +1,7 @@
 (() => {
   const form = document.querySelector('#parts');
   const choices = Array.from(form.querySelectorAll('input[type=checkbox]'));
-  const key = 'mouseion.e46.parts.v1';
+  const key = 'mouseion.e46.exterior.v1';
   const dollars = amount => '$' + amount.toLocaleString('en-US');
   const status = document.querySelector('#save-status');
 
@@ -38,4 +38,24 @@
     update();
   };
   update();
+})();
+
+(() => {
+  const preview = document.querySelector('.concept');
+  const finishes = preview.querySelectorAll('[data-finish]');
+  const key = 'mouseion.e46.finish';
+  function show(choice) {
+    preview.style.setProperty('--rim', choice.dataset.finish);
+    finishes.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
+  }
+  finishes.forEach(button => {
+    button.onclick = () => {
+      show(button);
+      try { localStorage.setItem(key, button.dataset.finish); } catch { /* Preview still works. */ }
+    };
+  });
+  try {
+    const saved = localStorage.getItem(key);
+    show(Array.from(finishes).find(button => button.dataset.finish === saved) || finishes[0]);
+  } catch { /* Use the default silver finish. */ }
 })();

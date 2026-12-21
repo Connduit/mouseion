@@ -81,7 +81,7 @@
 <p>The plan is to keep the silver body and original metal panels. Give the nose a wider look with a deep center opening, dark mesh and a thin splitter. Carry the silver down the sides and leave the black accents close to the pavement.</p>
 <p class="note"><strong>First move</strong> · Photograph the car from the front, side and rear. Check the paint code, build month, headlight labels and wheel stamps. The proposed parts assume a 330i sedan. Confirm those details before ordering.</p>
 <h2>Exterior budget</h2>
-<p>These are suggested parts and rough USD allowances. Check the items you want to plan for. Only explicitly listed services are included. Add tax, freight, repairs and any additional shop labor separately.</p>
+<p>These are suggested parts and rough USD allowances. Choose one option per bumper. M3 and CSL designs need sedan-specific fitment or custom work. Unpriced choices are excluded from the estimate. Only explicitly listed services are included. Add tax, freight, repairs and any additional shop labor separately.</p>
 <form id="parts">
   <div class="budget">
     <span class="status">Selected estimate</span>
@@ -123,34 +123,70 @@
     </label>
   </fieldset>
   <fieldset>
-    <legend>03 · Front end</legend>
+    <legend>03 · Front bumpers</legend>
     <label>
-      <input type="checkbox" id="front" data-low="450" data-high="950" checked>
-      <strong>M Tech II sedan front bumper</strong><span>$450–$950</span>
-      <small>Price a complete cover with lower mesh, fog surrounds, ducts, guides and tow cover. Check for headlight washers and keep the factory crash beam.</small>
+      <input type="radio" name="front-choice" id="keep-front" data-keep>
+      <strong>Keep current front bumper</strong><span>$0</span>
     </label>
+    <label>
+      <input type="radio" name="front-choice" id="front" data-low="570" data-high="1250" checked>
+      <strong>M-Tech II + splitter</strong><span>$570–$1,250</span>
+      <small>Sedan cover, black mesh and a shallow splitter. Check ducting, fog surrounds and washer openings. Paint is separate.</small>
+    </label>
+    <label>
+      <input type="radio" name="front-choice" id="front-m3">
+      <strong>M3 + motorsport splitter</strong><span>Quote needed</span>
+      <small>Choose a narrow-body sedan cover and a matching splitter. Confirm support brackets and driveway clearance.</small>
+    </label>
+    <label>
+      <input type="radio" name="front-choice" id="front-csl">
+      <strong>M3 CSL + full-width splitter</strong><span>Quote needed</span>
+      <small>Check intake duct routing, splitter width and mounting points on the exact CSL-style cover.</small>
+    </label>
+    <label>
+      <input type="radio" name="front-choice" id="front-hamann">
+      <strong>Hamann</strong><span>Quote needed</span>
+      <small>Confirm the Hamann part number and whether it is a complete bumper or a lip for a specific factory cover.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>04 · Rear bumpers</legend>
+    <label>
+      <input type="radio" name="rear-choice" id="keep-rear" data-keep checked>
+      <strong>Keep current rear bumper</strong><span>$0</span>
+    </label>
+    <label>
+      <input type="radio" name="rear-choice" id="rear" data-low="800" data-high="1500">
+      <strong>M-Tech II + diffuser</strong><span>$800–$1,500</span>
+      <small>Painted sedan cover with a diffuser insert for the existing exhaust. Check parking sensor openings.</small>
+    </label>
+    <label>
+      <input type="radio" name="rear-choice" id="rear-m3">
+      <strong>M3</strong><span>Quote needed</span>
+      <small>Look for a sedan-specific M3-style cover. Confirm the wheel arch profile and exhaust cutouts.</small>
+    </label>
+    <label>
+      <input type="radio" name="rear-choice" id="rear-csl">
+      <strong>M3 CSL</strong><span>Quote needed</span>
+      <small>Check the CSL-style insert, lower trim and exhaust layout together before ordering.</small>
+    </label>
+    <label>
+      <input type="radio" name="rear-choice" id="rear-motorsport">
+      <strong>M3 + motorsport diffuser</strong><span>Quote needed</span>
+      <small>Match the diffuser to the cover and verify clearance around the muffler and tailpipes.</small>
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>05 · Paint and trim</legend>
     <label>
       <input type="checkbox" id="paint" data-low="500" data-high="950" checked>
       <strong>Front bumper prep and paint</strong><span>$500–$950</span>
       <small>Dry-fit first, then have a body shop match the existing silver with a spray-out card in daylight. Confirm whether installation is included.</small>
     </label>
     <label>
-      <input type="checkbox" id="splitter" data-low="120" data-high="300" checked>
-      <strong>Satin black lower splitter</strong><span>$120–$300</span>
-      <small>A shallow, bumper-specific blade for the GTR silhouette. Check driveway clearance and mounting points before committing.</small>
-    </label>
-  </fieldset>
-  <fieldset>
-    <legend>04 · Finish the sides and rear</legend>
-    <label>
       <input type="checkbox" id="skirts" data-low="550" data-high="1050">
       <strong>Body-color M Tech II sedan side skirts</strong><span>$550–$1,050</span>
       <small>Pair including estimated paint. Check rocker clips and jack access. Keep the original skirts if the side profile already looks balanced.</small>
-    </label>
-    <label>
-      <input type="checkbox" id="rear" data-low="800" data-high="1500">
-      <strong>M Tech II rear bumper and insert</strong><span>$800–$1,500</span>
-      <small>Painted sedan cover with a dark lower insert for the current exhaust exit. Match parking sensor provisions and confirm brackets.</small>
     </label>
     <label>
       <input type="checkbox" id="spoiler" data-low="150" data-high="350">

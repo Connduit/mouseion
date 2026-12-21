@@ -34,23 +34,11 @@
       <stop stop-color="#a1adb7"/><stop offset=".38" stop-color="#f6f8f9"/>
       <stop offset=".52" stop-color="#cdd4dc"/><stop offset=".85" stop-color="#88949e"/><stop offset="1" stop-color="#dfe3e8"/>
     </linearGradient>
-    <g id="spokes" stroke="currentColor" stroke-width="3">
-      <path d="M0 -6L-5 -33M0 -6L5 -33"/>
-    </g>
     <g id="rim">
       <circle r="45" fill="#171a1d" stroke="#44494f" stroke-width="2"/>
       <circle r="34" fill="#34383c" stroke="currentColor" stroke-width="3"/>
       <circle r="25" stroke="#626971" stroke-width="9" fill="none"/>
-      <use href="#spokes" transform="rotate(0)"/>
-      <use href="#spokes" transform="rotate(36)"/>
-      <use href="#spokes" transform="rotate(72)"/>
-      <use href="#spokes" transform="rotate(108)"/>
-      <use href="#spokes" transform="rotate(144)"/>
-      <use href="#spokes" transform="rotate(180)"/>
-      <use href="#spokes" transform="rotate(216)"/>
-      <use href="#spokes" transform="rotate(252)"/>
-      <use href="#spokes" transform="rotate(288)"/>
-      <use href="#spokes" transform="rotate(324)"/>
+      <g id="wheel-face" stroke="currentColor" fill="none"></g>
       <circle r="9" fill="#252a31" stroke="currentColor" stroke-width="3"/>
       <path fill="#65a4ce" d="M0 0v-6a6 6 0 0 1 6 6zm0 0v6a6 6 0 0 1-6-6z"/>
     </g>
@@ -69,12 +57,28 @@
   <path class="aero" fill="#22282d" d="M548 175l71-3v7l-71 4zM40 97l-5-6 73-3 9 3zM206 175h238v5H206z"/>
   <use href="#rim" x="154" y="159"/><use href="#rim" x="496" y="159"/>
 </svg>
+<label class="wheel-picker">Rims
+  <select id="rim-model">
+    <option value="current">Keep current wheels</option>
+    <option value="arc8">APEX ARC-8</option>
+    <option value="ec7">APEX EC-7</option>
+    <option value="sm10">APEX SM-10</option>
+    <option value="ch">BBS CH</option>
+    <option value="lm">BBS LM</option>
+    <option value="163">BMW Style 163 (CSL)</option>
+    <option value="135" selected>BMW Style 135 (ZHP)</option>
+    <option value="67">BMW Style 67 (M3)</option>
+    <option value="rpf1">Enkei RPF1</option>
+    <option value="te37">Volk Racing TE37</option>
+  </select>
+</label>
 <div class="finishes" role="group" aria-label="Preview wheel finish">
-  <button type="button" aria-pressed="true" data-finish="#c9cfd6">Silver</button>
-  <button type="button" aria-pressed="false" data-finish="#818891">Gunmetal</button>
-  <button type="button" aria-pressed="false" data-finish="#ba946a">Bronze</button>
+  <button type="button" aria-pressed="true" data-finish="#c9cfd6">Hyper silver</button>
+  <button type="button" aria-pressed="false" data-finish="#818891">Anthracite / gunmetal</button>
+  <button type="button" aria-pressed="false" data-finish="#252729">Satin black</button>
+  <button type="button" aria-pressed="false" data-finish="#ba946a">Satin bronze</button>
 </div>
-<small>Wheel finish preview · Concept sketch, approximate proportions</small>
+<small>Illustrative designs only. Confirm finish availability, offset and tire size for each rim.</small>
 </div>
 <p><a class="plan-link" href="#parts">Exterior budget</a> · <a class="plan-link" href="#bodywork">Bodywork</a> · <a class="plan-link" href="#lighting">Lights and tint</a> · <a class="plan-link" href="#fitment">Wheel fitment</a></p>
 <h2>OEM+ with a little M3 GTR</h2>
@@ -106,15 +110,13 @@
   </fieldset>
   <fieldset>
     <legend>02 · Wheels and tires</legend>
-    <label>
-      <input type="checkbox" id="silver-wheels" data-low="800" data-high="1400" checked>
-      <strong>BMW Style 135 · 18-inch silver</strong><span>$800–$1,400</span>
-      <small>Look for a straight, crack-free used E46 set. Proposed square setup uses four front-spec 18 × 8 ET47 wheels. Confirm the casting on each wheel before paying.</small>
-    </label>
+    <label class="wheel-picker">Rims</label>
+    <p id="rim-note"></p>
+    <a href="#rim-model" class="plan-link">Preview rims and finishes</a>
     <label>
       <input type="checkbox" id="rubber" data-low="750" data-high="1050" checked>
       <strong>Continental ExtremeContact Sport 02</strong><span>$750–$1,050</span>
-      <small>Four 225/40ZR18 summer tires for the proposed 8-inch square setup. Confirm placard requirements, approved rim width, load and speed rating. Use a winter set for cold or snowy conditions.</small>
+      <small>Estimate for four 225/40ZR18 summer tires on the proposed Style 135 square setup. Reprice for other sizes. Confirm placard requirements, approved rim width, load and speed rating. Use a winter set for cold or snowy conditions.</small>
     </label>
     <label>
       <input type="checkbox" id="mounting" data-low="120" data-high="220" checked>

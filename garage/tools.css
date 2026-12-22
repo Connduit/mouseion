@@ -1,0 +1,20 @@
+.inventory { background: var(--shade); border-radius: 14px; padding: 20px; margin: 26px 0 12px }
+#totals { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; font-size: 14px; color: var(--muted); margin-bottom: 16px }
+#totals strong { display: block; font: bold clamp(18px,4vw,32px) var(--display); color: var(--ink) }
+#save, .kit small { display: block; font-size: 15px; color: var(--muted) }
+.jump { display: flex; gap: 8px 20px; flex-wrap: wrap }
+.jump a { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; color: var(--focus) }
+.kit h2 { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between }
+.kit h2[data-remaining]::after { content: attr(data-remaining); font: 14px var(--body); letter-spacing: normal; color: var(--muted) }
+label, input { cursor: pointer }
+input { accent-color: var(--focus); width: 20px; height: 20px; margin: 3px 0 0; vertical-align: top }
+.kit label:not([hidden]) { display: grid; grid-template-columns: auto 1fr auto; gap: 4px 14px; border-top: 1px solid var(--line); padding: 16px 0 }
+.kit label:hover strong { color: var(--focus) }
+.kit small { grid-column: 2 / -1 }
+.kit input:checked + strong { text-decoration: line-through; color: var(--muted) }
+.kit label span { font-variant-numeric: tabular-nums }
+@media (max-width: 440px) {
+  .inventory { padding: 14px }
+  #totals { font-size: 12px; gap: 5px }
+  .kit label:not([hidden]) { column-gap: 8px }
+}

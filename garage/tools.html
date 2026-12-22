@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage tools — Mouseion</title>
+<script src="../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="tools.css">
+<script defer src="tools.js"></script>
+</head>
+<body class="article">
+<header>
+  <a class="brand" href="../index.html" aria-label="Mouseion home">
+    <svg width="34" height="28" viewBox="0 0 17 14" aria-hidden="true" fill="currentColor">
+      <path d="M4 1h4v2h2V1h4v1h1v4h-1v1h1v2h2v2h-3v2H4v-2H2V9H0V5h1v4h3V6h1V5H3V2h1z"/>
+      <path fill="#ff783e" d="M5 2h2v2H5zM11 2h2v2h-2zM15 9h2v2h-2z"/>
+      <path fill="var(--bg)" d="M11 7h2v2h-2z"/>
+    </svg>
+    Mouseion
+  </a>
+  <nav><a href="../projects.html">Projects</a>
+  <a href="https://github.com/Connduit/mouseion">GitHub <svg width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12 12 2M3 2h9v9"/></svg></a>
+</nav>
+</header>
+<main>
+<a class="more" href="index.html">Back to dream garage</a>
+<h1>Garage tools</h1>
+<p class="sub">Start with the car tools I’ll use on the <a class="plan-link" href="e46-build-plan.html">E46 exterior build</a>. Add service equipment as jobs come up, then fill in the gaps for motorcycles.</p>
+<div class="inventory" hidden>
+  <div id="totals" aria-live="polite"></div>
+  <label><input type="checkbox" id="needed"> Show only what I need</label>
+  <small id="save">Check off tools you own. Saved in this browser.</small>
+</div>
+<p>Prices are rough USD estimates per item or set, before tax. The car budget includes shared tools.</p>
+<div class="jump">
+  <a href="#basics">Garage essentials</a>
+  <a href="#hand">Metric hand tools</a>
+  <a href="#body">Bumpers, trim and lighting</a>
+  <a href="#wheels">Lifting and wheel changes</a>
+  <a href="#service">Maintenance and diagnostics</a>
+  <a href="#bikes">Motorcycle additions</a>
+</div>
+<section id="basics" class="kit">
+  <h2>Garage essentials</h2>
+  <span class="status">Start here</span>
+  <p>Set up a clean work area before the first bolt comes out.</p>
+  <label>
+    <input type="checkbox" id="ppe" data-price="35">
+    <strong>Safety glasses, gloves and ear protection</strong><span>$35</span>
+    <small>Keep impact-rated glasses and hearing protection by the workbench. Use chemical-resistant gloves for fluids.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="fire" data-price="50">
+    <strong>ABC fire extinguisher</strong><span>$50</span>
+    <small>Mount an accessible unit near the exit and check the gauge regularly.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="light" data-price="50">
+    <strong>Rechargeable work light and headlamp</strong><span>$50</span>
+    <small>A magnetic base helps under the hood. A headlamp keeps both hands free.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="storage" data-price="20">
+    <strong>Parts trays, labels and zip bags</strong><span>$20</span>
+    <small>Keep fasteners grouped by panel and side. Photograph each assembly before removal.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="bench" data-price="250">
+    <strong>Workbench and locking tool cart</strong><span>$250</span>
+    <small>Measure door clearance first. Leave room to roll the jack in from either side.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="cleanup" data-price="35">
+    <strong>Absorbent pads, shop towels and spill tray</strong><span>$35</span>
+    <small>Keep waste fluids separate and identify a local collection site.</small>
+  </label>
+</section>
+<section id="hand" class="kit">
+  <h2>Metric hand tools</h2>
+  <span class="status">Cars first</span>
+  <p>A compact set for the E46 that also covers common motorcycle fasteners.</p>
+  <label>
+    <input type="checkbox" id="sockets" data-price="130">
+    <strong>Metric six-point sockets and ratchets</strong><span>$130</span>
+    <small>Start with ¼ and ⅜ inch drives, shallow and deep sockets, extensions and a wobble adapter.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="wrenches" data-price="55">
+    <strong>Metric combination wrenches</strong><span>$55</span>
+    <small>Look for a continuous 8–19 mm set. Add larger sizes by job.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="bits" data-price="65">
+    <strong>Torx, external Torx and hex sockets</strong><span>$65</span>
+    <small>Useful BMW coverage includes T20–T50, E6–E18 and a 7 mm hex for many brake guide pins. Verify each fastener.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="pliers" data-price="45">
+    <strong>Pliers and hose-clamp pliers</strong><span>$45</span>
+    <small>Include needle-nose, slip-joint and spring-clamp tools.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="drivers" data-price="30">
+    <strong>Screwdrivers and small picks</strong><span>$30</span>
+    <small>Use the correct tip for each screw and blunt picks around seals.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="torque-small" data-price="85">
+    <strong>Low-range torque wrench</strong><span>$85</span>
+    <small>For small fasteners on engines, trim brackets and bikes. Check the required torque against the calibrated range.</small>
+  </label>
+</section>
+<section id="body" class="kit">
+  <h2>Bumpers, trim and lighting</h2>
+  <span class="status">E46 exterior</span>
+  <p>For the first cosmetic changes on the silver 330i. Leave paint matching, tint installation and xenon electronics to specialists.</p>
+  <label>
+    <input type="checkbox" id="trim" data-price="25">
+    <strong>Nylon trim levers and clip pliers</strong><span>$25</span>
+    <small>Release bumper trim and wheel liners without prying against the paint with a screwdriver.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="clips" data-price="25">
+    <strong>Spare BMW clips and retainers</strong><span>$25</span>
+    <small>Match the original fastener or check the parts diagram for the production month.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="protection" data-price="65">
+    <strong>Painter’s tape, microfiber cloths and padded stands</strong><span>$65</span>
+    <small>Protect the fender edges and support the bumper during a dry fit.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="measure" data-price="40">
+    <strong>Tape measure, straightedge and calipers</strong><span>$40</span>
+    <small>Record splitter clearance, fastener spacing and wheel dimensions before ordering.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="meter" data-price="45">
+    <strong>Digital multimeter</strong><span>$45</span>
+    <small>For 12 V supply and ground checks. Keep clear of xenon igniters and high-voltage wiring.</small>
+  </label>
+</section>
+<section id="wheels" class="kit">
+  <h2>Lifting and wheel changes</h2>
+  <span class="status">Before wheels come off</span>
+  <p>Use hard, level concrete, chock the wheels and follow the factory lift and support points. Never get under a car supported only by a jack.</p>
+  <label>
+    <input type="checkbox" id="chocks" data-price="25">
+    <strong>Pair of wheel chocks</strong><span>$25</span>
+    <small>Choose chocks sized to the tire diameter.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="jack" data-price="220">
+    <strong>Low-profile hydraulic floor jack</strong><span>$220</span>
+    <small>Check rated capacity, minimum height, reach and maximum lift against the vehicle.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="stands" data-price="100">
+    <strong>Matched pair of locking jack stands</strong><span>$100</span>
+    <small>Check whether the rating is per stand or per pair. Verify saddle fit and height before lifting.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="pads" data-price="30">
+    <strong>BMW-compatible lift pads</strong><span>$30</span>
+    <small>Check the factory jack pads for damage and confirm the adapter fits the intended lift point.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="breaker" data-price="65">
+    <strong>½-inch breaker bar and wheel sockets</strong><span>$65</span>
+    <small>Include a protected 17 mm socket for standard E46 wheel bolts. Check aftermarket hardware and locate the lock key.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="wheel-torque" data-price="100">
+    <strong>½-inch torque wrench</strong><span>$100</span>
+    <small>Choose a range that covers the specified wheel torque. Use the breaker bar for removal.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="guide" data-price="15">
+    <strong>Wheel hanger pin</strong><span>$15</span>
+    <small>Confirm hub thread size. A hanger supports the wheel while the first bolts go in.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="air" data-price="65">
+    <strong>Pressure gauge and inflator</strong><span>$65</span>
+    <small>Check cold pressures against the vehicle placard. Have a tire shop mount and balance new tires.</small>
+  </label>
+</section>
+<section id="service" class="kit">
+  <h2>Maintenance and diagnostics</h2>
+  <span class="status">Next jobs</span>
+  <p>Buy specialty tools when the corresponding service is on the calendar.</p>
+  <label>
+    <input type="checkbox" id="oil" data-price="45">
+    <strong>Drain pan, funnel and filter socket</strong><span>$45</span>
+    <small>Allow at least 10 liters of drain capacity. Confirm the filter cap size on the car.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="scanner" data-price="160">
+    <strong>BMW-capable diagnostic scanner</strong><span>$160</span>
+    <small>Check E46 year and connector support, including ABS and transmission modules.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="brakes" data-price="85">
+    <strong>Pressure bleeder and catch bottle</strong><span>$85</span>
+    <small>Verify reservoir adapter fitment and the BMW bleeding procedure before starting.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="charger" data-price="65">
+    <strong>Smart battery maintainer</strong><span>$65</span>
+    <small>Match the battery voltage and chemistry. Check motorcycle support before sharing it.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="coolant" data-price="75">
+    <strong>Cooling system pressure tester</strong><span>$75</span>
+    <small>Consider borrowing one with a BMW adapter for occasional use. Only open a cold cooling system.</small>
+  </label>
+</section>
+<section id="bikes" class="kit">
+  <h2>Motorcycle additions</h2>
+  <span class="status">Later</span>
+  <p>Reuse the lights, hand tools and gauges above. Confirm the bike model and service manual before purchasing adapters.</p>
+  <label>
+    <input type="checkbox" id="bike-stands" data-price="200">
+    <strong>Rear and front paddock stands</strong><span>$200</span>
+    <small>Match swingarm, spool and fork or stem adapters to the bike. Follow the stand maker’s lifting sequence.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="axle" data-price="45">
+    <strong>Axle sockets and hex adapters</strong><span>$45</span>
+    <small>Check both axles and torque requirements before buying.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="chain" data-price="35">
+    <strong>Chain brush, cleaner and lubricant</strong><span>$35</span>
+    <small>For chain-drive bikes. Use seal-safe products and turn the wheel by hand with the engine off.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="slack" data-price="30">
+    <strong>Chain slack gauge and alignment tool</strong><span>$30</span>
+    <small>Use the manual’s specified measurement point and loading condition.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="bike-bits" data-price="25">
+    <strong>JIS-compatible drivers</strong><span>$25</span>
+    <small>Useful for Japanese cross-head screws where fitted.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="transport" data-price="130">
+    <strong>Motorcycle wheel chock and rated tie-downs</strong><span>$130</span>
+    <small>For trailer trips, check anchor ratings and the bike’s approved attachment points.</small>
+  </label>
+</section>
+<a class="more" href="#totals">Back to checklist totals</a>
+</main>
+<footer>© Connduit <a href="../index.html">Back to home</a></footer>
+</body>
+</html>

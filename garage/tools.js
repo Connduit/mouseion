@@ -15,8 +15,9 @@
       else cars += Number(tool.dataset.price);
     }
     for (const kit of kits) {
-      const count = kit.querySelectorAll('input:not(:checked)').length;
-      kit.querySelector('h2').dataset.remaining = count ? count + ' left' : 'Complete';
+      const remaining = [...kit.querySelectorAll('input:not(:checked)')];
+      const cost = remaining.reduce((sum, item) => sum + Number(item.dataset.price), 0);
+      kit.querySelector('h2').dataset.remaining = remaining.length ? remaining.length + ' left · $' + cost.toLocaleString('en-US') : 'Complete';
     }
     totals.innerHTML = `<div>Owned<strong>${owned} / ${tools.length}</strong></div>
       <div>Car tools left<strong>$${cars.toLocaleString('en-US')}</strong></div>

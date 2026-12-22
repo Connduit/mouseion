@@ -26,19 +26,23 @@
 <main>
 <a class="more" href="index.html">Back to dream garage</a>
 <h1>Garage tools</h1>
-<p class="sub">Start with the car tools I’ll use on the <a class="plan-link" href="e46-build-plan.html">E46 exterior build</a>. Add service equipment as jobs come up, then fill in the gaps for motorcycles.</p>
+<p class="sub">A general automotive workshop checklist for routine repairs, bolt-on upgrades and engine swaps. Start with hand tools and safe lifting equipment. Rent specialty gear for one-off jobs.</p>
 <div class="inventory" hidden>
   <div id="totals" aria-live="polite"></div>
   <label><input type="checkbox" id="needed"> Show only what I need</label>
   <small id="save">Check off tools you own. Saved in this browser.</small>
 </div>
-<p>Prices are rough USD estimates per item or set, before tax. The car budget includes shared tools.</p>
+<p>Prices are rough USD estimates per item or set, before tax. The car total includes shared tools and assumes buying every unchecked item, even tools you may prefer to rent.</p>
 <div class="jump">
   <a href="#basics">Garage essentials</a>
-  <a href="#hand">Metric hand tools</a>
-  <a href="#body">Bumpers, trim and lighting</a>
+  <a href="#hand">Hand tools</a>
   <a href="#wheels">Lifting and wheel changes</a>
   <a href="#service">Maintenance and diagnostics</a>
+  <a href="#power">Power tools and shop equipment</a>
+  <a href="#mods">Suspension, brakes and exhaust</a>
+  <a href="#swap">Engine and transmission swaps</a>
+  <a href="#wiring">Electrical and wiring</a>
+  <a href="#body">Bumpers, trim and lighting</a>
   <a href="#bikes">Motorcycle additions</a>
 </div>
 <section id="basics" class="kit">
@@ -77,9 +81,9 @@
   </label>
 </section>
 <section id="hand" class="kit">
-  <h2>Metric hand tools</h2>
+  <h2>Hand tools</h2>
   <span class="status">Cars first</span>
-  <p>A compact set for the E46 that also covers common motorcycle fasteners.</p>
+  <p>Start with metric sizes. Add SAE sockets and wrenches for older American cars and aftermarket hardware as needed.</p>
   <label>
     <input type="checkbox" id="sockets" data-price="130">
     <strong>Metric six-point sockets and ratchets</strong><span>$130</span>
@@ -93,7 +97,7 @@
   <label>
     <input type="checkbox" id="bits" data-price="65">
     <strong>Torx, external Torx and hex sockets</strong><span>$65</span>
-    <small>Useful BMW coverage includes T20–T50, E6–E18 and a 7 mm hex for many brake guide pins. Verify each fastener.</small>
+    <small>Common sizes include T20–T50, E6–E18 and a 7 mm hex for many brake guide pins. Verify each fastener.</small>
   </label>
   <label>
     <input type="checkbox" id="pliers" data-price="45">
@@ -109,36 +113,6 @@
     <input type="checkbox" id="torque-small" data-price="85">
     <strong>Low-range torque wrench</strong><span>$85</span>
     <small>For small fasteners on engines, trim brackets and bikes. Check the required torque against the calibrated range.</small>
-  </label>
-</section>
-<section id="body" class="kit">
-  <h2>Bumpers, trim and lighting</h2>
-  <span class="status">E46 exterior</span>
-  <p>For the first cosmetic changes on the silver 330i. Leave paint matching, tint installation and xenon electronics to specialists.</p>
-  <label>
-    <input type="checkbox" id="trim" data-price="25">
-    <strong>Nylon trim levers and clip pliers</strong><span>$25</span>
-    <small>Release bumper trim and wheel liners without prying against the paint with a screwdriver.</small>
-  </label>
-  <label>
-    <input type="checkbox" id="clips" data-price="25">
-    <strong>Spare BMW clips and retainers</strong><span>$25</span>
-    <small>Match the original fastener or check the parts diagram for the production month.</small>
-  </label>
-  <label>
-    <input type="checkbox" id="protection" data-price="65">
-    <strong>Painter’s tape, microfiber cloths and padded stands</strong><span>$65</span>
-    <small>Protect the fender edges and support the bumper during a dry fit.</small>
-  </label>
-  <label>
-    <input type="checkbox" id="measure" data-price="40">
-    <strong>Tape measure, straightedge and calipers</strong><span>$40</span>
-    <small>Record splitter clearance, fastener spacing and wheel dimensions before ordering.</small>
-  </label>
-  <label>
-    <input type="checkbox" id="meter" data-price="45">
-    <strong>Digital multimeter</strong><span>$45</span>
-    <small>For 12 V supply and ground checks. Keep clear of xenon igniters and high-voltage wiring.</small>
   </label>
 </section>
 <section id="wheels" class="kit">
@@ -162,13 +136,13 @@
   </label>
   <label>
     <input type="checkbox" id="pads" data-price="30">
-    <strong>BMW-compatible lift pads</strong><span>$30</span>
+    <strong>Vehicle-specific lift pads</strong><span>$30</span>
     <small>Check the factory jack pads for damage and confirm the adapter fits the intended lift point.</small>
   </label>
   <label>
     <input type="checkbox" id="breaker" data-price="65">
     <strong>½-inch breaker bar and wheel sockets</strong><span>$65</span>
-    <small>Include a protected 17 mm socket for standard E46 wheel bolts. Check aftermarket hardware and locate the lock key.</small>
+    <small>Match the socket to the wheel nuts or bolts. Common sizes include 17, 19, 21 and 22 mm. Check aftermarket hardware and locate the lock key.</small>
   </label>
   <label>
     <input type="checkbox" id="wheel-torque" data-price="100">
@@ -197,13 +171,13 @@
   </label>
   <label>
     <input type="checkbox" id="scanner" data-price="160">
-    <strong>BMW-capable diagnostic scanner</strong><span>$160</span>
-    <small>Check E46 year and connector support, including ABS and transmission modules.</small>
+    <strong>OBD-II scanner with live data</strong><span>$160</span>
+    <small>Check model year and module coverage. Basic readers may only access emissions codes. Look for ABS and transmission support.</small>
   </label>
   <label>
     <input type="checkbox" id="brakes" data-price="85">
     <strong>Pressure bleeder and catch bottle</strong><span>$85</span>
-    <small>Verify reservoir adapter fitment and the BMW bleeding procedure before starting.</small>
+    <small>Verify reservoir adapter fitment and the manufacturer’s bleeding procedure before starting.</small>
   </label>
   <label>
     <input type="checkbox" id="charger" data-price="65">
@@ -213,7 +187,192 @@
   <label>
     <input type="checkbox" id="coolant" data-price="75">
     <strong>Cooling system pressure tester</strong><span>$75</span>
-    <small>Consider borrowing one with a BMW adapter for occasional use. Only open a cold cooling system.</small>
+    <small>Consider borrowing one with a matching adapter for occasional use. Only open a cold cooling system.</small>
+  </label>
+</section>
+<section id="power" class="kit">
+  <h2>Power tools and shop equipment</h2>
+  <span class="status">As needed</span>
+  <p>Start with one battery platform. Choose sizes and power levels that suit the work you do most often.</p>
+  <label>
+    <input type="checkbox" id="impact" data-price="230">
+    <strong>½-inch cordless impact wrench</strong><span>$230</span>
+    <small>Useful for wheel removal and stubborn chassis bolts. Use a torque wrench for final tightening.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="impact-set" data-price="65">
+    <strong>Impact-rated sockets and extensions</strong><span>$65</span>
+    <small>Match drive size to the wrench. Keep chrome hand sockets off impact tools.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="drill" data-price="135">
+    <strong>Cordless drill, bits and step bit</strong><span>$135</span>
+    <small>For accessory brackets and mounting holes. Check for hidden wiring, lines and tanks before drilling.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="vise" data-price="100">
+    <strong>Bench vise and soft jaws</strong><span>$100</span>
+    <small>Secure brackets and small parts without marking finished surfaces.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="pry" data-price="55">
+    <strong>Pry bars and dead-blow mallet</strong><span>$55</span>
+    <small>For separating stuck components without sacrificing screwdrivers.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="extractor" data-price="55">
+    <strong>Bolt extractors and thread chasers</strong><span>$55</span>
+    <small>For rounded fasteners and cleaning existing threads. Match thread diameter and pitch.</small>
+  </label>
+</section>
+<section id="mods" class="kit">
+  <h2>Suspension, brakes and exhaust</h2>
+  <span class="status">Installing mods</span>
+  <p>For lowering springs, coilovers, bushing replacements, brake upgrades and exhaust work. Plan for an alignment after suspension changes.</p>
+  <label>
+    <input type="checkbox" id="separator" data-price="45">
+    <strong>Ball joint and tie rod separator</strong><span>$45</span>
+    <small>Match jaw opening and stud depth. Use a screw-type separator when saving the boot.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="press" data-price="150">
+    <strong>Bushing and bearing press kit</strong><span>$150</span>
+    <small>Check sleeve diameters and working clearance. Rent a kit or have a shop press parts for occasional jobs.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="strut" data-price="60">
+    <strong>Pass-through sockets and strut bits</strong><span>$60</span>
+    <small>Hold the damper shaft with the correct tool. Have a shop handle loaded spring assemblies unless trained and equipped with a compatible compressor.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="caliper" data-price="55">
+    <strong>Caliper piston tools and hangers</strong><span>$55</span>
+    <small>Support calipers independently of the brake hose. Check for screw-in pistons or electronic parking brake service mode.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="flare" data-price="35">
+    <strong>Flare nut wrenches</strong><span>$35</span>
+    <small>For brake and clutch fittings. Match the fitting closely to avoid rounding it.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="exhaust" data-price="40">
+    <strong>Exhaust hanger pliers and support stand</strong><span>$40</span>
+    <small>Support the exhaust before releasing rubber mounts. Work with the system cold.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="angle" data-price="35">
+    <strong>Torque angle gauge</strong><span>$35</span>
+    <small>For fasteners with a torque-plus-angle specification. Check which bolts require replacement.</small>
+  </label>
+</section>
+<section id="swap" class="kit">
+  <h2>Engine and transmission swaps</h2>
+  <span class="status">Rent or buy by project</span>
+  <p>Check ceiling height, floor space and hoist reach before renting equipment. Use manufacturer-approved lifting points and rated hardware. Never work under a suspended engine.</p>
+  <label>
+    <input type="checkbox" id="hoist" data-price="400">
+    <strong>Folding hydraulic engine hoist</strong><span>$400</span>
+    <small>Check capacity at the actual boom extension and include the transmission and rigging in the load. Confirm the legs clear the stands.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="leveler" data-price="85">
+    <strong>Rated engine load leveler</strong><span>$85</span>
+    <small>Helps control the angle of a combined engine and gearbox. Allow space for the leveler below the hook.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="rigging" data-price="100">
+    <strong>Rated slings, shackles and lift brackets</strong><span>$100</span>
+    <small>Match the engine lifting points and check load ratings at the intended sling angles.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="engine-stand" data-price="170">
+    <strong>Rotating engine stand and mounting bolts</strong><span>$170</span>
+    <small>Check engine weight, center of gravity, bolt grade, thread engagement and stand compatibility before transferring the load.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="trans-jack" data-price="250">
+    <strong>Transmission jack with retaining strap</strong><span>$250</span>
+    <small>Choose a saddle and lift range suited to the gearbox and working height.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="support" data-price="110">
+    <strong>Engine support bar</strong><span>$110</span>
+    <small>For mount or subframe work when the engine stays in place. Verify approved support locations for the car.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="disconnect" data-price="35">
+    <strong>Fuel and transmission line disconnects</strong><span>$35</span>
+    <small>Match the connector style. Follow the factory pressure relief procedure and cap open lines.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="testers" data-price="100">
+    <strong>Compression and leak-down testers</strong><span>$100</span>
+    <small>Evaluate a donor engine before installation. A leak-down test also needs regulated compressed air.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="alignment" data-price="25">
+    <strong>Clutch alignment tool</strong><span>$25</span>
+    <small>For manual swaps, match the clutch splines and pilot bearing. Skip for automatics.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="thread" data-price="30">
+    <strong>Thread pitch gauges and bolt organizer</strong><span>$30</span>
+    <small>Identify metric and SAE threads. Keep bellhousing, mount and accessory bolts sorted by location.</small>
+  </label>
+</section>
+<section id="wiring" class="kit">
+  <h2>Electrical and wiring</h2>
+  <span class="status">Accessories and harnesses</span>
+  <p>Use the multimeter in the lighting kit for basic 12 V checks. Obtain wiring diagrams for the vehicle and any donor harness.</p>
+  <label>
+    <input type="checkbox" id="crimp" data-price="85">
+    <strong>Wire strippers and ratcheting crimper</strong><span>$85</span>
+    <small>Match the dies to the terminals and wire gauge. Check each crimp with a pull test.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="depin" data-price="25">
+    <strong>Connector terminal release tools</strong><span>$25</span>
+    <small>For repinning harnesses without cutting factory plugs. Label connectors before disassembly.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="loom" data-price="55">
+    <strong>Heat shrink, loom, grommets and harness tape</strong><span>$55</span>
+    <small>Protect wiring from vibration, sharp metal and heat. Use correctly sized fuses for added circuits.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="probes" data-price="35">
+    <strong>Back probes and fused test leads</strong><span>$35</span>
+    <small>Use only on appropriate low-voltage circuits. Avoid airbag and high-voltage systems.</small>
+  </label>
+</section>
+<section id="body" class="kit">
+  <h2>Bumpers, trim and lighting</h2>
+  <span class="status">Exterior mods</span>
+  <p>For the first cosmetic changes on the silver 330i. Leave paint matching, tint installation and xenon electronics to specialists.</p>
+  <label>
+    <input type="checkbox" id="trim" data-price="25">
+    <strong>Nylon trim levers and clip pliers</strong><span>$25</span>
+    <small>Release bumper trim and wheel liners without prying against the paint with a screwdriver.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="clips" data-price="25">
+    <strong>Spare trim clips and retainers</strong><span>$25</span>
+    <small>Match the original fastener or check the parts diagram for the production month.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="protection" data-price="65">
+    <strong>Painter’s tape, microfiber cloths and padded stands</strong><span>$65</span>
+    <small>Protect the fender edges and support the bumper during a dry fit.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="measure" data-price="40">
+    <strong>Tape measure, straightedge and calipers</strong><span>$40</span>
+    <small>Record splitter clearance, fastener spacing and wheel dimensions before ordering.</small>
+  </label>
+  <label>
+    <input type="checkbox" id="meter" data-price="45">
+    <strong>Digital multimeter</strong><span>$45</span>
+    <small>For 12 V supply and ground checks. Keep clear of xenon igniters and high-voltage wiring.</small>
   </label>
 </section>
 <section id="bikes" class="kit">
